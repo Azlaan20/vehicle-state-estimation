@@ -1,0 +1,66 @@
+{
+  "single_run": {
+    "EKF (mu estimated)": {
+      "beta_rmse_deg_dry": 0.077,
+      "beta_rmse_deg_wet": 0.112,
+      "runtime_us_per_cycle": 258
+    },
+    "UKF (mu estimated)": {
+      "beta_rmse_deg_dry": 0.078,
+      "beta_rmse_deg_wet": 0.114,
+      "runtime_us_per_cycle": 194
+    },
+    "EKF (mu fixed = 1.5)": {
+      "beta_rmse_deg_dry": 0.031,
+      "beta_rmse_deg_wet": 1.441,
+      "runtime_us_per_cycle": 261
+    },
+    "kinematic integration": {
+      "beta_rmse_deg_dry": 25.32,
+      "beta_rmse_deg_wet": 46.4
+    }
+  },
+  "friction": {
+    "EKF (mu estimated)": {
+      "mae_when_ay_gt_0.3g_dry": 0.057,
+      "mae_when_ay_gt_0.3g_wet": 0.024,
+      "seconds_to_within_0.1_after_first_wet_manoeuvre_starts": 0.2
+    },
+    "UKF (mu estimated)": {
+      "mae_when_ay_gt_0.3g_dry": 0.056,
+      "mae_when_ay_gt_0.3g_wet": 0.024,
+      "seconds_to_within_0.1_after_first_wet_manoeuvre_starts": 0.2
+    }
+  },
+  "monte_carlo": {
+    "ekf": {
+      "runs": 25,
+      "beta_rmse_deg_mean": 0.103,
+      "beta_rmse_deg_std": 0.01,
+      "time_avg_nees_vx_vy_r": 2.76,
+      "fraction_of_time_inside_95pct_bounds": 0.563
+    },
+    "ukf": {
+      "runs": 25,
+      "beta_rmse_deg_mean": 0.105,
+      "beta_rmse_deg_std": 0.01,
+      "time_avg_nees_vx_vy_r": 2.76,
+      "fraction_of_time_inside_95pct_bounds": 0.564
+    }
+  },
+  "gnss_outage_40_50s": {
+    "EKF, mu estimated": 0.303,
+    "EKF, mu fixed 1.5": 2.092,
+    "kinematic integration (reset at outage start)": 2.567
+  },
+  "tyre_model_mismatch_ekf": {
+    "cornering_stiffness_x0.8": {
+      "beta_rmse_deg_dry": 0.099,
+      "beta_rmse_deg_wet": 0.114
+    },
+    "cornering_stiffness_x1.2": {
+      "beta_rmse_deg_dry": 0.124,
+      "beta_rmse_deg_wet": 0.181
+    }
+  }
+}
