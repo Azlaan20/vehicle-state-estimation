@@ -1,6 +1,7 @@
-"""Adapter for the Revs Vehicle Dynamics Database, event "2013 Targa Sixty-Six" (1963 Corvette Grand Sport).
+"""Adapter for the Revs Vehicle Dynamics Database: 1963 Corvette Grand Sport (Palm Beach and Monterey) and 1964
+Ferrari 250 LM.
 
-Source: https://purl.stanford.edu/yf219gg2055, Open Data Commons Attribution License 1.0. See docs/DATASET.md.
+Sources: https://purl.stanford.edu/yf219gg2055, hd122pw0365 and tt103jr6546, Open Data Commons Attribution License 1.0. See docs/DATASET.md.
 
 Conventions of the files, checked by the tests: x forward, y left, yaw rate positive counter-clockwise, angles in degrees,
 yawAngle counter-clockwise from north. The lateral accelerometer signal contains gravity from roll and bank.
@@ -24,6 +25,7 @@ from ..model import VehicleParams
 from ..replay import SensorLog, Stream
 
 WHEELBASE_FRONT, WHEELBASE_REAR, MASS = 1.20, 1.29, 1014.0  # from the parameter file of the dataset
+WHEEL_PERIOD = 0.05  # [s] samples taken from a continuous wheel speed signal
 PULSE_LEVEL = 3.0  # [V] logic threshold of the wheel sensors, one pulse per revolution
 
 
@@ -37,6 +39,15 @@ def corvette(**changes) -> VehicleParams:
         "c_down": 0.0,
     }
     return VehicleParams(**{**base, **changes})
+
+
+def ferrari_250lm(**changes) -> VehicleParams:
+    """Published mass and geometry of the parameter file, yaw inertia m a b as for the Corvette."""
+    m, a, b = 982.0, 1.33, 1.07
+    return VehicleParams(**{"m": m, "Iz": m * a * b, "lf": a, "lr": b, "c_down": 0.0, **changes})
+
+
+CARS = {"corvette": corvette, "ferrari_250lm": ferrari_250lm}
 
 
 def pulse_speed(t: np.ndarray, volts: np.ndarray, circumference: float, max_period: float = 0.5):
@@ -97,8 +108,14 @@ class RevsOuting:
     def sensors(self, circumference: float, gnss_rate: float = 10.0) -> SensorLog:
         """Sensor streams for the estimator. GNSS position and velocity are samples of the INS solution."""
         ts, steer = self.signal("tireData", "roadWheelAngle")
-        tw, volts = self.signal("tireData", "wheelTicksFL")
-        t_v, v, arrival = pulse_speed(tw, volts, circumference)
+        if hasattr(self._data["tireData"], "wheelTicksFL"):
+            tw, volts = self.signal("tireData", "wheelTicksFL")
+            t_v, v, arrival = pulse_speed(tw, volts, circumference)
+        else:  # recordings with a speed signal instead of pulses, calculated by the authors with their circumference
+            tw, speed = self.signal("tireData", "wheelSpeedFL")
+            step = max(1, round(WHEEL_PERIOD / float(np.median(np.diff(tw)))))
+            t_v, v = tw[::step], speed[::step]
+            arrival = t_v
         delta = np.radians(np.interp(t_v, ts, steer))
         step = round(100.0 / gnss_rate)
         g = slice(None, None, step)

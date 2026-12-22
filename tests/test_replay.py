@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from vse.consistency import at_times, average_bounds, effective_samples, errors, nees, settle_time
-from vse.filters import EKF, FilterTuning
+from vse.filters import EKF, UKF, FilterTuning
 from vse.model import VehicleParams
 from vse.replay import Replay, SensorLog, Stream, integrate_vy, run_log
 from vse.scenarios import Sensors, sense, simulate
@@ -123,3 +123,37 @@ def test_consistency_statistics():
     t = np.arange(0, 10, 0.1)
     assert settle_time(t, np.where(t < 3, 5.0, 0.0), 1.0) == pytest.approx(3.0)
     assert settle_time(t, np.full(100, 5.0), 1.0) == np.inf
+
+
+WRONG = {"m": 0.1, "Iz": 0.13, "Bf": 0.16, "Br": 0.14, "cog": 0.035, "steer": 0.002}
+
+
+def test_declared_uncertainty_of_the_vehicle_data_widens_the_interval(drive):
+    soft = replace(VEH, Bf=0.75 * VEH.Bf, Br=0.8 * VEH.Br)
+    ref, log = drive.reference(0), sense(drive, 0)
+    exact, honest = (errors(run_log("ekf", log, soft, t), ref, 3.0) for t in (T, replace(T, consider=WRONG)))
+    assert honest["beta_interval_halfwidth"] > 1.05 * exact["beta_interval_halfwidth"]
+    assert honest["beta_coverage95"] >= exact["beta_coverage95"]
+
+
+def test_vehicle_data_are_never_estimated_and_the_covariance_stays_valid(drive):
+    f = EKF(VEH, replace(T, consider=WRONG), np.array([0, 0, 0, 15.0, 0, 0, 1.0, 0]))
+    before = f.P[8:, 8:].copy()
+    for k in range(200):
+        f.predict(0.03, 0.2, 0.01)
+        f.update_imu(np.array([0.1 + 0.01 * (k % 5), 2.0, 15.0]), 0.03)
+    assert np.all(f.x[8:] == 0) and np.allclose(f.P[8:, 8:], before)
+    assert np.linalg.eigvalsh((f.P + f.P.T) / 2).min() > -1e-12
+
+
+def test_zero_uncertainty_gives_the_plain_filter(drive):
+    log = sense(drive, 0)
+    plain, zero = (run_log("ekf", log, VEH, t) for t in (T, replace(T, consider=dict.fromkeys(WRONG, 0.0))))
+    assert np.allclose(plain.x, zero.x, atol=1e-6) and np.allclose(plain.P, zero.P, atol=1e-6)
+
+
+def test_unsupported_uncertainty_is_refused():
+    with pytest.raises(ValueError, match="unknown vehicle data"):
+        EKF(VEH, FilterTuning(consider={"colour": 1.0}), np.zeros(8))
+    with pytest.raises(ValueError, match="only supported by the EKF"):
+        UKF(VEH, FilterTuning(consider={"m": 0.1}), np.zeros(8))

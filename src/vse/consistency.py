@@ -55,6 +55,7 @@ def errors(run: ReplayResult, ref: dict[str, np.ndarray], start: float = 0.0, en
     J = np.column_stack([-vy, vx]) / (vx**2 + vy**2)[:, None]
     var = np.einsum("ni,nij,nj->n", J, run.P[w][:, 3:5, 3:5], J)
     out["beta_coverage95"] = float(np.mean(np.abs(e["beta"][w]) <= z95 * np.sqrt(np.maximum(var, 1e-18))))
+    out["beta_interval_halfwidth"] = float(np.degrees(z95 * np.mean(np.sqrt(np.maximum(var, 1e-18)))))
     out["beta_max"] = float(np.degrees(np.max(np.abs(e["beta"][w]))))
     return out
 

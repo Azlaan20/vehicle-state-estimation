@@ -5,7 +5,7 @@ import pytest
 from scipy.io import savemat
 
 from vse.consistency import at_times
-from vse.datasets.revs import RevsOuting, corvette, cut, driving_segments, pulse_speed
+from vse.datasets.revs import CARS, RevsOuting, corvette, cut, driving_segments, pulse_speed
 from vse.filters import FilterTuning
 from vse.replay import SensorLog, Stream, run_log
 
@@ -82,3 +82,21 @@ def test_unusable_files_are_named(tmp_path):
     savemat(tmp_path / "part.mat", {"insData": {"vxCG": {"time": [0.0, 1.0], "value": [1.0, 1.0]}}})
     with pytest.raises(ValueError, match="tireData is missing"):
         RevsOuting(tmp_path / "part.mat")
+
+
+def test_recordings_with_a_speed_signal_instead_of_pulses(tmp_path):
+    t, tf = np.arange(0, 10, 0.01), np.arange(0, 10, 0.001)
+    ins = {n: {"time": t, "value": np.full(len(t), 20.0 if n in ("vxCG", "vNorth") else 0.0)}
+           for n in ("vxCG", "yawRate", "axCG", "ayCG", "posE", "posN", "vEast", "vNorth")}  # fmt: skip
+    tyre = {"wheelSpeedFL": {"time": tf, "value": 20.0 + tf}, "roadWheelAngle": {"time": tf, "value": 60.0 * (tf > 5)}}
+    savemat(tmp_path / "speed.mat", {"insData": ins, "tireData": tyre})
+    wheel = RevsOuting(tmp_path / "speed.mat").sensors(C).wheel
+    assert np.allclose(np.diff(wheel.t), 0.05)
+    assert wheel.z[10, 0] == pytest.approx(20.5)  # speed along the wheel
+    assert wheel.z[-1, 0] == pytest.approx(0.5 * (20 + wheel.t[-1]), rel=1e-3)  # turned by 60 degrees
+
+
+def test_cars_have_the_published_data():
+    f = CARS["ferrari_250lm"]()
+    assert f.m == 982 and f.lf + f.lr == pytest.approx(2.40)
+    assert CARS["corvette"]().m == 1014

@@ -1,0 +1,44 @@
+{
+  "source": "https://purl.stanford.edu/hd122pw0365",
+  "base_url": "https://stacks.stanford.edu/file/druid:hd122pw0365/",
+  "licence": "Open Data Commons Attribution License 1.0 (ODC-By)",
+  "downloaded": "2026-12-22",
+  "files": {
+    "20140221_01_01_03_250lm.mat": {
+      "bytes": 86231524,
+      "sha256": "3b7de01aa3731aca5850ada2f09cdf71f1c6a3a7fb6b44b7f1c13110a9b49a47"
+    },
+    "20140221_01_02_03_250lm.mat": {
+      "bytes": 108870271,
+      "sha256": "b12fb6033dd164e302a239266723c5041a652ae28f85f38a9e9309fcc88f13b5"
+    },
+    "20140221_02_01_03_250lm.mat": {
+      "bytes": 133707549,
+      "sha256": "ac969723490bcf375c5116cccc87114b7bd67c9742e78b5b63aa66e4c4d3e5e2"
+    },
+    "20140221_03_01_03_250lm.mat": {
+      "bytes": 179699851,
+      "sha256": "0d3918d073cbd160714e1296b4657ef5dc3defefc4b3e657d19926dbcf156f6e"
+    },
+    "20140221_03_02_03_250lm.mat": {
+      "bytes": 220116079,
+      "sha256": "08a568f2f88153812137c17f633b49323a612fccc0e529a1be43644d2637409e"
+    },
+    "20140221_03_03_03_250lm.mat": {
+      "bytes": 117942609,
+      "sha256": "0516c49d96692102abe799deff5510b91f9b0379f47d51f455815ae427e23892"
+    },
+    "20140221_04_01_03_250lm.mat": {
+      "bytes": 157325906,
+      "sha256": "6a67f83498993d153a469bebd1112c7d256b945082e109d0ecb8d0dca63d3e70"
+    },
+    "20140222_01_01_03_250lm.mat": {
+      "bytes": 159660605,
+      "sha256": "bbdf1b2d69eb7be9183d3df1d8acc7da2a631501fae78817167da1a2890c9edb"
+    },
+    "20140222_02_01_03_250lm.mat": {
+      "bytes": 148289537,
+      "sha256": "ba6a4db6fdb9914915057a8f9f923b6fb81dd85786e1af0016665c28950adcd6"
+    }
+  }
+}
