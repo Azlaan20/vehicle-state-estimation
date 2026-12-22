@@ -11,10 +11,29 @@ It compares an **Extended Kalman Filter** and an **Unscented Kalman Filter** bui
 **Pacejka Magic-Formula tyres**, and checks them with **Monte Carlo NEES consistency tests**, a **GNSS outage** and
 **tyre-model mismatch**.
 
-**New in 0.2:** the filters are also tested against an independent two-track truth model and on recorded drives of a real car. The result is less flattering than the
-first simulation, and it shows where the method stops working.
+The filters are also tested against an independent two-track truth model and on recorded drives of two real cars. The results are less flattering than the
+first simulation, and they show where the method stops working.
 
-## Results on independent truth and on recorded drives
+**New in 0.3:** the filter knows that its vehicle data can be wrong. Its intervals now hold what they promise in simulation, and a second car and a second track show that the error on real drives is larger than first measured.
+
+## Results of the second version
+
+[Protocol](docs/PROTOCOL_V2.md) committed before scoring, scored once: **14 of 15 criteria met**. Details: [evaluation](docs/EVALUATION.md#8-second-protocol-uncertain-vehicle-data-a-second-car-a-second-track).
+
+| Held-out test | First version | **Second version** | Limit |
+|---|---|---|---|
+| Wrong mass, centre of gravity and tyres: coverage of the 95 % interval | 0.77 | **0.95** | 0.80 |
+| the same: sideslip RMSE | 0.33° | **0.22°** | - |
+| Correct vehicle data: sideslip RMSE | **0.15°** | 0.22° | 0.25° |
+| **Ferrari 250 LM on track, no GNSS** (always zero: 1.63°) | 0.56° | **0.53°: limit missed** | 0.30° |
+| **Corvette on a second track, no GNSS** (always zero: 1.00°) | 0.50° | **0.50°: limit missed** | 0.30° |
+| both with GNSS | 0.32°, 0.36° | 0.29°, 0.33° | 0.30° |
+
+<p align="center"><img src="docs/figures/benchmarks/second_version.png" width="760"></p>
+
+The 0.15° on recorded drives in the next table came from 115 s with little sideslip. It does not carry over to harder driving.
+
+## Results of the first version on independent truth and on recorded drives
 
 Settings and thresholds were committed before scoring ([protocol](docs/PROTOCOL.md)). Each held-out set was scored once. Details: [evaluation](docs/EVALUATION.md).
 
@@ -130,9 +149,10 @@ tests/                       physics, Jacobian, replay, dataset, accuracy and co
 ## Limitations and next steps
 
 - The estimator has no load transfer and no combined slip. The two-track truth has both, so their effect is part of the results above.
-- With wrong vehicle data the filter is too confident. Next step: treat mass and stiffness errors as uncertainty in the filter.
-- The recorded car is not a Formula Student car, the sideslip was small, and friction was not measured. A skidpad test with a sideslip sensor would close this gap.
-- Tyre parameters have to be identified for each car first. `configs/revs_benchmark.json` shows the values for the recorded one.
+- The error on recorded drives is about 0.5° without GNSS and grows above 7 m/s² lateral acceleration. Next step: a tyre curve with more freedom near the limit.
+- Uncertain vehicle data do not protect against wrong sensors.
+- The recorded cars are not Formula Student cars, and friction was not measured. A skidpad test with a sideslip sensor would close this gap.
+- Tyre parameters have to be identified for each car first. The files `configs/revs_*.json` show the values for the recorded ones.
 - Research code in Python, not made for use in a vehicle.
 
 ## References

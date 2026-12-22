@@ -5,6 +5,7 @@
 | Original simulation, same model in truth and filter | the code does what the theory says | 1 |
 | Independent two-track truth, 30 held-out seeds per regime | consistency and limits when the model is wrong, still a simulation | 2 |
 | Recorded drives of a real car | sideslip accuracy against a GNSS/INS unit | 3 |
+| Second version, new seeds, another car and another track | whether the first result carries over | 8 |
 
 Splits, hypotheses and thresholds were committed first ([protocol](PROTOCOL.md)). Each held-out set was scored once, and nothing was changed afterwards.
 
@@ -113,5 +114,60 @@ recordings. The 95th percentile reached 5 ms under this load. No embedded target
 ## 7. Not validated with measured data
 
 Friction estimate, yaw inertia, tyre forces, wheel loads, large sideslip, wet road, asynchronous behaviour of real sensors, and a Formula Student car.
+
+## 8. Second protocol: uncertain vehicle data, a second car, a second track
+
+[Protocol](PROTOCOL_V2.md), committed before scoring. Everything above stays as it was scored, including the missed criterion A4.
+
+**The cause of A4.** The filter treated mass, centre of gravity and tyres as exact. When they were wrong, it explained the difference with its states and stayed certain. Now the filter carries the uncertainty of these data in its covariance without estimating them (a Schmidt-Kalman or "consider" filter).
+
+[`criteria_v2.json`](../results/criteria_v2.json): **14 of 15 criteria met.**
+
+| | Criterion | First version, new seeds | **Second version** | Met |
+|---|---|---|---|---|
+| A1 | nominal RMSE ≤ 0.25° | 0.15° | 0.22° | yes |
+| A2 | nominal NEES 2 to 4, coverage ≥ 0.90 | 2.40, 0.94 | 2.33, 0.96 | yes |
+| A3 | low friction, friction step ≤ 0.25° | 0.16°, 0.17° | 0.18°, 0.20° | yes |
+| **A4** | coverage ≥ 0.80: wrong vehicle data, sensor errors, braking | **0.77**, **0.78**, 0.91 | 0.95, 0.85, 0.94 | **yes** |
+| A5 | outage ≤ 0.30°, ≤ 2 m, recovers | 0.22°, 0.86 m, always | 0.29°, 0.84 m, always | yes, just |
+| A6 | lost, late samples ≤ 1.10 × nominal | 0.95, 1.03 | 0.98, 1.04 | yes |
+| A7 | outliers: with gate ≤ 0.75 × without | - | 0.19 | yes |
+| A8 | invalid steps | 0 | 0 | yes |
+| V1 | vehicle data further off than assumed: coverage ≥ 0.80 | 0.68 | 0.92 | yes |
+| V2 | half width of the interval, nominal ≤ 0.50° | 0.30° | 0.41° | yes |
+| V3 | wrong vehicle data: not worse than the first version | 0.33° | 0.22° | yes |
+| **B1** | recordings ≤ 0.30° without and with GNSS | see below | see below | **no** |
+| B2 | better than both baselines in each outing | yes | yes | yes |
+| B3 | recordings: coverage ≥ 0.75 | **0.68** to 0.86 | 0.76 to 0.94 | yes, just |
+| B5 | invalid steps | 0 | 0 | yes |
+
+<p align="center"><img src="figures/benchmarks/second_version.png" width="820"></p>
+
+*30 held-out seeds per regime. The price of honest intervals is a larger error when the vehicle data happen to be right.*
+
+### Recorded drives
+
+| | Ferrari 250 LM, Palm Beach, 22 Feb 2014 | Corvette Grand Sport, Laguna Seca, Aug 2013 |
+|---|---|---|
+| driven time above 10 m/s | 18 minutes in 2 outings | 16 minutes in 2 outings |
+| always zero | 1.63° | 1.00° |
+| **no GNSS, second version** | **0.53°** | **0.50°** |
+| with GNSS, second version | 0.29° | 0.33° |
+| no GNSS, first version | 0.56° | 0.50° |
+| coverage, no GNSS | 0.93 | 0.76 |
+| no GNSS, below 3 m/s² / above 7 m/s² | 0.32° / 0.77° | 0.25° / 0.87° |
+
+**B1 is missed, and clearly.** The 0.15° of the first test came from 115 s with little sideslip. On harder and longer drives the error is three times as large, most of it above 7 m/s². The tyre curve is the likely reason: two parameters per axle cannot describe a 1960s race tyre near its limit. The Corvette used the tyre values identified on another track half a year earlier.
+
+**H7 is not supported as written.** Coverage rises by 0.07 to 0.10 on both cars. The error changes by less than 0.03° in three cases and by 0.032° in the fourth, where it gets better.
+
+### What this version does worse
+
+- Without wrong vehicle data the error grows by 40 % (0.15° to 0.22°), and single drives reach 0.65°.
+- Larger sensor errors are not covered by this method. The error grows from 0.42° to 0.48° and one drive reaches 2.6°.
+- An outage of GNSS is only just inside the limit.
+- On Laguna Seca one error in four still lies outside an interval that should hold 95 %.
+
+## 9. Review
 
 No independent person has reviewed the protocol, the code or the interpretation yet.

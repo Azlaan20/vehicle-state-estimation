@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 (December 2026)
+
+### Added
+- Option `consider` of the EKF: mass, centre of gravity and tyre stiffness count as uncertain without being estimated
+- Second protocol with a freeze file, new seeds, one more simulated case and a criterion for the width of the intervals
+- Recorded drives of a second car (Ferrari 250 LM) and of a second track (Laguna Seca), with checksums
+- Continuous wheel speed signals in the reader for the recorded drives
+
+### Result
+- The missed criterion of version 0.2 (coverage with wrong vehicle data) is met: 0.95 instead of 0.77 on the same new seeds
+- The limit of 0.30° on recorded drives is missed on both new recordings: 0.53° and 0.50° without GNSS
+- With correct vehicle data the error grows from 0.15° to 0.22°
+
 ## 0.2.1 (December 2026)
 
 ### Security

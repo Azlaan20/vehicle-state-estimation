@@ -1,0 +1,182 @@
+{
+ "ekf": {
+  "A1": {
+   "met": true,
+   "rmse_deg": 0.2155077168940214
+  },
+  "A2": {
+   "met": true,
+   "nees": 2.328093535981359,
+   "coverage": 0.9587007533654439
+  },
+  "A3": {
+   "met": true,
+   "low_friction": 0.1838867017336777,
+   "friction_step": 0.20385534364872354
+  },
+  "A4": {
+   "met": true,
+   "vehicle_mismatch": 0.9481783376559219,
+   "sensor_errors": 0.8526861800666914,
+   "brake_and_drive_in_corners": 0.9363961961220205
+  },
+  "A5": {
+   "met": true,
+   "rmse_deg": 0.28845335135263384,
+   "position_m": 0.8367587685064212,
+   "never": 0
+  },
+  "A6": {
+   "met": true,
+   "lost_samples": 0.9750661556927419,
+   "late_and_jittered": 1.040128680972528
+  },
+  "A7": {
+   "met": true,
+   "ratio": 0.19244896909816858
+  },
+  "A8": {
+   "met": true,
+   "failed": 0
+  },
+  "V1": {
+   "met": true,
+   "coverage": 0.9214029887612696
+  },
+  "V2": {
+   "met": true,
+   "half_width_deg": 0.40975762213941375
+  },
+  "V3": {
+   "met": true,
+   "new_deg": 0.21804691079510655,
+   "old_deg": 0.33063108342621933
+  },
+  "B1": {
+   "met": false,
+   "rmse_deg": {
+    "C1 Ferrari, ekf": 0.5254676991472056,
+    "C1 Ferrari, ekf_gnss": 0.2942713985724018,
+    "C2 Laguna Seca, ekf": 0.49588179038586244,
+    "C2 Laguna Seca, ekf_gnss": 0.33458437448305145
+   }
+  },
+  "B2": {
+   "met": true,
+   "worse_than_a_baseline": []
+  },
+  "B3": {
+   "met": true,
+   "coverage": {
+    "C1 Ferrari, ekf": 0.9252065740488513,
+    "C1 Ferrari, ekf_gnss": 0.9391446472350858,
+    "C2 Laguna Seca, ekf": 0.763555065252089,
+    "C2 Laguna Seca, ekf_gnss": 0.7741174537602104
+   }
+  },
+  "B5": {
+   "met": true,
+   "invalid_share": {
+    "C1 Ferrari, ekf": 0.0,
+    "C1 Ferrari, ekf_gnss": 0.0,
+    "C2 Laguna Seca, ekf": 0.0,
+    "C2 Laguna Seca, ekf_gnss": 0.0
+   }
+  }
+ },
+ "ekf_v1": {
+  "A1": {
+   "met": true,
+   "rmse_deg": 0.1543772137410702
+  },
+  "A2": {
+   "met": true,
+   "nees": 2.399016576908538,
+   "coverage": 0.9432505866370262
+  },
+  "A3": {
+   "met": true,
+   "low_friction": 0.16224064941245364,
+   "friction_step": 0.17364623360173995
+  },
+  "A4": {
+   "met": false,
+   "vehicle_mismatch": 0.765382240335927,
+   "sensor_errors": 0.7810053106088675,
+   "brake_and_drive_in_corners": 0.9108682227985675
+  },
+  "A5": {
+   "met": true,
+   "rmse_deg": 0.22022724352111317,
+   "position_m": 0.8575746998663133,
+   "never": 0
+  },
+  "A6": {
+   "met": true,
+   "lost_samples": 0.951223753490442,
+   "late_and_jittered": 1.0295711679620922
+  },
+  "A8": {
+   "met": true,
+   "failed": 0
+  },
+  "V1": {
+   "met": false,
+   "coverage": 0.6759293565518092
+  },
+  "V2": {
+   "met": true,
+   "half_width_deg": 0.2972096291078943
+  },
+  "B1": {
+   "met": false,
+   "rmse_deg": {
+    "C1 Ferrari, ekf_v1": 0.5577922049562295,
+    "C1 Ferrari, ekf_v1_gnss": 0.3207539521301323,
+    "C2 Laguna Seca, ekf_v1": 0.4965046580467254,
+    "C2 Laguna Seca, ekf_v1_gnss": 0.36158612921620176
+   }
+  },
+  "B2": {
+   "met": true,
+   "worse_than_a_baseline": []
+  },
+  "B3": {
+   "met": false,
+   "coverage": {
+    "C1 Ferrari, ekf_v1": 0.8219013892672297,
+    "C1 Ferrari, ekf_v1_gnss": 0.8643058203940798,
+    "C2 Laguna Seca, ekf_v1": 0.6825415453947986,
+    "C2 Laguna Seca, ekf_v1_gnss": 0.686285325321566
+   }
+  },
+  "B5": {
+   "met": true,
+   "invalid_share": {
+    "C1 Ferrari, ekf_v1": 0.0,
+    "C1 Ferrari, ekf_v1_gnss": 0.0,
+    "C2 Laguna Seca, ekf_v1": 0.0,
+    "C2 Laguna Seca, ekf_v1_gnss": 0.0
+   }
+  }
+ },
+ "H7": {
+  "supported": false,
+  "C1 Ferrari": {
+   "coverage_change": 0.10330518478162165,
+   "rmse_change_deg": -0.03232450580902391
+  },
+  "C1 Ferrari_gnss": {
+   "coverage_change": 0.07483882684100607,
+   "rmse_change_deg": -0.026482553557730493
+  },
+  "C2 Laguna Seca": {
+   "coverage_change": 0.08101351985729044,
+   "rmse_change_deg": -0.0006228676608629469
+  },
+  "C2 Laguna Seca_gnss": {
+   "coverage_change": 0.0878321284386443,
+   "rmse_change_deg": -0.027001754733150307
+  }
+ }
+}

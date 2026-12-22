@@ -18,6 +18,14 @@ The original version treats it as a pure drive force. The default is still the o
 range. Below that, $\mu$ and cornering stiffness cannot be told apart, and an error of the stiffness is written into $\mu$. That is why $\mu$ is updated only
 above a lateral acceleration (`mu_excitation`), and why this limit decides about success on the recorded drives.
 
+### Vehicle data that may be wrong
+
+Option `consider` of the EKF, used in the [second protocol](PROTOCOL_V2.md). Mass, centre of gravity and tyre stiffness $p$ are not estimated, but their uncertainty $P_{pp}$ stays in the filter as a covariance $P_{xp}$ with the states (Schmidt-Kalman filter):
+
+$$P_{xp}^- = F P_{xp} + F_p P_{pp}, \qquad S = H P H^\top + H P_{xp} H_p^\top + H_p P_{px} H^\top + H_p P_{pp} H_p^\top + R$$
+
+$F_p$ and $H_p$ are the derivatives of the motion and of the measurement with respect to $p$. The gain is $K = (P H^\top + P_{xp} H_p^\top) S^{-1}$ and the rows of $p$ in the gain are zero. The filter trusts its tyre model less, which costs accuracy when the data are right.
+
 ## Independent truth
 
 The two-track model has 16 states: position, heading, $v_x$, $v_y$, $r$, 4 wheel speeds, 4 relaxed lateral slips, and filtered accelerations for the load transfer.
