@@ -1,0 +1,28 @@
+{
+  "source": "https://purl.stanford.edu/yf219gg2055",
+  "base_url": "https://stacks.stanford.edu/file/druid:yf219gg2055/",
+  "licence": "Open Data Commons Attribution License 1.0 (ODC-By)",
+  "downloaded": "2026-12-22",
+  "files": {
+    "20130222_01_01_03_grandsport.mat": {
+      "bytes": 54358067,
+      "sha256": "907e0ad23db9d00f8873039361ab3a4b26ad9a5e63c60f30459c0fabb3d2d677"
+    },
+    "20130222_01_02_03_grandsport.mat": {
+      "bytes": 124901639,
+      "sha256": "61ce851dffc5072d698b49c4944cb0f21f0898ec4b85ba4bde62fcd8a7d668b2"
+    },
+    "20130222_02_01_03_grandsport.mat": {
+      "bytes": 151320688,
+      "sha256": "52d46e3cd26341e0a3ce7d6104ecfe3c4898cff167504dfa7114648f41644ac0"
+    },
+    "20130223_01_01_03_grandsport.mat": {
+      "bytes": 69107080,
+      "sha256": "122cb1e420a53d12807557bb1eed9f612be0bfbae698c39d55608dfb5ce07f5a"
+    },
+    "20130223_01_02_03_grandsport.mat": {
+      "bytes": 140318275,
+      "sha256": "370e5c6950c79624b0f6856ead1da7f2fc350b2e0d1b554de4afbeccdba28e2c"
+    }
+  }
+}

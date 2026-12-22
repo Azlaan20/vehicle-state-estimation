@@ -26,9 +26,9 @@ def test_steady_state_yaw_gain_matches_linear_bicycle_model():
     """Small steering at constant speed must reproduce r = v * delta / (L + K_us v^2)."""
     v, delta, mu = 10.0, np.deg2rad(0.5), 1.5
     x = np.array([0, 0, 0, v, 0, 0], float)
-    for _ in range(6000):                       # 6 s at 1 ms
+    for _ in range(6000):  # 6 s at 1 ms
         x = rk4_step(P, x, delta, 0.0, mu, 1e-3)
-        x[3] = v                                # hold speed (cruise control)
+        x[3] = v  # hold speed (cruise control)
     cf, cr = P.cornering_stiffness(mu, v)
     k_us = P.m / P.L * (P.lr / cf - P.lf / cr)
     r_lin = v * delta / (P.L + k_us * v * v)
@@ -67,7 +67,7 @@ def test_friction_converges_under_lateral_excitation(short_run):
 def test_friction_is_frozen_without_excitation():
     f = EKF(P, FilterTuning(), np.array([0, 0, 0, 10.0, 0, 0, 0, 0]))
     mu_before = f.x[6]
-    f.update_imu(np.array([0.0, 0.5, 10.0]), 0.0)     # |a_y| below the excitation threshold
+    f.update_imu(np.array([0.0, 0.5, 10.0]), 0.0)  # |a_y| below the excitation threshold
     assert f.x[6] == mu_before
 
 

@@ -1,4 +1,5 @@
 """Ground-truth driving scenario and noisy sensor generation."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -10,12 +11,12 @@ from .model import VehicleParams, lateral_acceleration, rk4_step
 
 @dataclass
 class Truth:
-    t: np.ndarray            # (N,)
-    state: np.ndarray        # (N, 6): X, Y, psi, vx, vy, r
-    delta: np.ndarray        # steering angle at the wheels [rad]
-    ax: np.ndarray           # longitudinal acceleration input [m/s^2]
-    mu: np.ndarray           # road friction coefficient
-    ay: np.ndarray           # true lateral acceleration [m/s^2]
+    t: np.ndarray  # (N,)
+    state: np.ndarray  # (N, 6): X, Y, psi, vx, vy, r
+    delta: np.ndarray  # steering angle at the wheels [rad]
+    ax: np.ndarray  # longitudinal acceleration input [m/s^2]
+    mu: np.ndarray  # road friction coefficient
+    ay: np.ndarray  # true lateral acceleration [m/s^2]
 
     @property
     def beta(self) -> np.ndarray:
@@ -26,29 +27,29 @@ class Truth:
 class SensorSpec:
     imu_rate: float = 100.0
     gnss_rate: float = 10.0
-    gyro_noise: float = np.deg2rad(0.3)      # [rad/s]
-    gyro_bias: float = np.deg2rad(1.5)       # constant bias [rad/s]
-    acc_noise: float = 0.15                  # [m/s^2]
+    gyro_noise: float = np.deg2rad(0.3)  # [rad/s]
+    gyro_bias: float = np.deg2rad(1.5)  # constant bias [rad/s]
+    acc_noise: float = 0.15  # [m/s^2]
     acc_bias_x: float = 0.05
-    acc_bias_y: float = 0.10                 # [m/s^2]
-    roll_gradient: float = np.deg2rad(1.2)   # body roll per g of lateral acceleration [rad/g]
-    wheel_noise: float = 0.08                # [m/s] wheel-speed derived vx
+    acc_bias_y: float = 0.10  # [m/s^2]
+    roll_gradient: float = np.deg2rad(1.2)  # body roll per g of lateral acceleration [rad/g]
+    wheel_noise: float = 0.08  # [m/s] wheel-speed derived vx
     steer_noise: float = np.deg2rad(0.1)
-    gnss_pos_noise: float = 0.03             # [m] (RTK fix)
-    gnss_vel_noise: float = 0.05             # [m/s]
+    gnss_pos_noise: float = 0.03  # [m] (RTK fix)
+    gnss_vel_noise: float = 0.05  # [m/s]
 
 
 @dataclass
 class Measurements:
-    t: np.ndarray                 # IMU time stamps
+    t: np.ndarray  # IMU time stamps
     gyro_z: np.ndarray
     acc_x: np.ndarray
     acc_y: np.ndarray
     vx_wheel: np.ndarray
     delta: np.ndarray
-    gnss_idx: np.ndarray          # indices into t where a GNSS fix is available
-    gnss_pos: np.ndarray          # (K, 2)
-    gnss_vel: np.ndarray          # (K, 2) world-frame velocity
+    gnss_idx: np.ndarray  # indices into t where a GNSS fix is available
+    gnss_pos: np.ndarray  # (K, 2)
+    gnss_vel: np.ndarray  # (K, 2) world-frame velocity
     spec: SensorSpec = field(default_factory=SensorSpec)
 
 
@@ -57,15 +58,15 @@ def driver_inputs(t: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     launch, slalom, steady-state circle, sine-sweep, repeated after a wet patch."""
     delta = np.zeros_like(t)
     ax = np.zeros_like(t)
-    for t0 in (0.0, 32.0):                                  # same programme on dry then wet
+    for t0 in (0.0, 32.0):  # same programme on dry then wet
         tt = t - t0
-        ax += np.where((tt >= 0) & (tt < 4), 2.5, 0.0)      # launch to ~12 m/s
+        ax += np.where((tt >= 0) & (tt < 4), 2.5, 0.0)  # launch to ~12 m/s
         ax += np.where((tt >= 27) & (tt < 30), -1.5, 0.0)
-        sl = (tt >= 5) & (tt < 13)                          # slalom
+        sl = (tt >= 5) & (tt < 13)  # slalom
         delta += np.where(sl, np.deg2rad(5.0) * np.sin(2 * np.pi * 0.5 * (tt - 5)), 0.0)
-        ss = (tt >= 14) & (tt < 21)                         # ramp into steady circle
+        ss = (tt >= 14) & (tt < 21)  # ramp into steady circle
         delta += np.where(ss, np.deg2rad(7.0) * np.clip((tt - 14) / 2.0, 0, 1), 0.0)
-        sw = (tt >= 22) & (tt < 27)                         # sine sweep 0.3 -> 1.5 Hz
+        sw = (tt >= 22) & (tt < 27)  # sine sweep 0.3 -> 1.5 Hz
         f = 0.3 + 0.24 * (tt - 22)
         delta += np.where(sw, np.deg2rad(4.0) * np.sin(2 * np.pi * f * (tt - 22)), 0.0)
     return delta, ax

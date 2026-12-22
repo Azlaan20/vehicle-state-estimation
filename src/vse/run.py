@@ -1,4 +1,5 @@
 """Run an estimator over a measurement log and collect estimates and statistics."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -13,19 +14,25 @@ from .simulate import Measurements, Truth
 @dataclass
 class EstimateLog:
     t: np.ndarray
-    x: np.ndarray          # (N, 8)
-    P_diag: np.ndarray     # (N, 8)
-    nees: np.ndarray       # NEES on [vx, vy, r] per step
-    nis_imu: np.ndarray    # NIS of the 100 Hz update per step
-    runtime_us: float      # mean wall time per 100 Hz cycle
+    x: np.ndarray  # (N, 8)
+    P_diag: np.ndarray  # (N, 8)
+    nees: np.ndarray  # NEES on [vx, vy, r] per step
+    nis_imu: np.ndarray  # NIS of the 100 Hz update per step
+    runtime_us: float  # mean wall time per 100 Hz cycle
 
     @property
     def beta(self) -> np.ndarray:
         return np.arctan2(self.x[:, 4], self.x[:, 3])
 
 
-def run_filter(kind: str, meas: Measurements, truth: Truth, p: VehicleParams | None = None,
-               tuning: FilterTuning | None = None, gnss_outage: tuple | None = None) -> EstimateLog:
+def run_filter(
+    kind: str,
+    meas: Measurements,
+    truth: Truth,
+    p: VehicleParams | None = None,
+    tuning: FilterTuning | None = None,
+    gnss_outage: tuple | None = None,
+) -> EstimateLog:
     import time
 
     p = p or VehicleParams()
