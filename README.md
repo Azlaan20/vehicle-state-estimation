@@ -1,7 +1,7 @@
 # Vehicle State & Road-Friction Estimation for a Formula Student Car
 
 [![CI](https://github.com/Azlaan20/vehicle-state-estimation/actions/workflows/ci.yml/badge.svg)](https://github.com/Azlaan20/vehicle-state-estimation/actions/workflows/ci.yml)
-![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![python](https://img.shields.io/badge/python-3.11%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 The sideslip angle β tells a vehicle controller how close the car is to the limit, but no affordable sensor measures it.
 This project estimates **β, yaw rate, gyro bias and the tyre–road friction coefficient μ** jointly from the sensors
