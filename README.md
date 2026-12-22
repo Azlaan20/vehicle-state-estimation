@@ -11,9 +11,34 @@ It compares an **Extended Kalman Filter** and an **Unscented Kalman Filter** bui
 **Pacejka Magic-Formula tyres**, and checks them with **Monte Carlo NEES consistency tests**, a **GNSS outage** and
 **tyre-model mismatch**.
 
+**New in 0.2:** the filters are also tested against an independent two-track truth model and on recorded drives of a real car. The result is less flattering than the
+first simulation, and it shows where the method stops working.
+
+## Results on independent truth and on recorded drives
+
+Settings and thresholds were committed before scoring ([protocol](docs/PROTOCOL.md)). Each held-out set was scored once. Details: [evaluation](docs/EVALUATION.md).
+
+| Held-out test | Result | Limit |
+|---|---|---|
+| Recorded drives, 1963 Corvette race car, sideslip RMSE without GNSS | **0.15°** (always zero: 0.32°, integration: 6.4°) | 0.30° |
+| Two-track truth, 30 seeds, nominal | 0.13°, NEES 2.1, coverage 0.96 | 0.25°, 2 to 4, 0.90 |
+| Friction step | 0.17° (fixed friction: 0.51°) | 0.25° |
+| **Wrong mass, centre of gravity and tyres** | 0.32°, **coverage 0.72: limit missed** | coverage 0.80 |
+| Original tuning on the new truth | 0.71°, NEES 92 instead of 3 | - |
+
+- **Estimating friction can hurt.** It helps when friction changes and the tyre curve is known. On the recorded drives it made sideslip worse (0.50° instead of 0.15°) unless it was limited to more than 8 m/s² lateral acceleration.
+- **EKF and UKF are equally accurate** in all these tests.
+- **Limits of the evidence.** The held-out recordings are 115 s long, on dry road, with at most 1.3° sideslip. The reference is a GNSS/INS unit that also supplies the inertial signals. There is no friction reference.
+
+<p align="center"><img src="docs/figures/benchmarks/recorded_drive.png" width="760"></p>
+
+*Held-out recorded drive. Reference: GNSS/INS unit. Data: J. C. Kegelman, L. K. Harbott, J. C. Gerdes, *2013 Targa Sixty-Six*, Revs Vehicle Dynamics Database, ODC-By 1.0 ([DATASET.md](docs/DATASET.md)).*
+
 <p align="center"><img src="docs/figures/beta_mu_timeseries.png" width="760"></p>
 
-## Key results
+## Results of the original simulation
+
+Here the filter and the simulated car share the same model structure. This checks the code, not the accuracy on a real car.
 
 All numbers come from `python scripts/run_experiments.py` (see [`docs/figures/results.json`](docs/figures/results.json)).
 The test programme (launch, slalom, steady-state circle, sine sweep) is driven on dry asphalt (μ = 1.5),
@@ -70,7 +95,7 @@ is 2.76.
 git clone https://github.com/Azlaan20/vehicle-state-estimation.git
 cd vehicle-state-estimation
 pip install -e ".[dev]"
-pytest -q                                  # 8 tests, ~10 s
+pytest -q                                  # about 1 min
 python scripts/run_experiments.py          # all figures + results.json (~1.5 min)
 ```
 
@@ -91,19 +116,24 @@ src/vse/
   simulate.py   test programme, friction profile, sensor models (bias, noise, roll, GNSS)
   filters.py    EKF and UKF with friction and gyro-bias states, excitation gating
   run.py        runs a filter over a log, records NEES/NIS and run time; kinematic baseline
-scripts/run_experiments.py   every figure and number in this README
-tests/                       physics, Jacobian, accuracy and consistency tests
+  twotrack.py, scenarios.py   independent truth model, drives and sensor errors
+  replay.py     asynchronous, late and lost samples
+  consistency.py              errors, NEES, coverage, effective samples
+  datasets/     reader for the recorded drives
+scripts/run_experiments.py   original simulation results
+scripts/run_twotrack_benchmark.py, run_revs_benchmark.py, plot_benchmarks.py
+configs/, results/           frozen settings, checksums, stored results
+docs/                        protocol, evaluation, methodology, dataset, architecture, reproducibility
+tests/                       physics, Jacobian, replay, dataset, accuracy and consistency tests
 ```
 
 ## Limitations and next steps
 
-- The model has no load transfer and no combined slip. Under hard braking in a corner, μ would be underestimated. The
-  next step is a two-track model with combined-slip tyres.
-- In this simulation the filter uses the same tyre-model structure as the truth, and only the parameters are
-  mismatched. On real data I would identify B, C, E from skidpad logs first.
-- The roll-induced accelerometer error is absorbed by the measurement noise. An explicit roll state, or a 6-DoF IMU
-  with attitude estimation, would remove that bias.
-- Logged ROS 2 bags from a test day could be replayed through `run_filter` with a small adapter.
+- The estimator has no load transfer and no combined slip. The two-track truth has both, so their effect is part of the results above.
+- With wrong vehicle data the filter is too confident. Next step: treat mass and stiffness errors as uncertainty in the filter.
+- The recorded car is not a Formula Student car, the sideslip was small, and friction was not measured. A skidpad test with a sideslip sensor would close this gap.
+- Tyre parameters have to be identified for each car first. `configs/revs_benchmark.json` shows the values for the recorded one.
+- Research code in Python, not made for use in a vehicle.
 
 ## References
 

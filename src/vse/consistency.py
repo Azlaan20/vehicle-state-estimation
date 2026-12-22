@@ -53,7 +53,7 @@ def errors(run: ReplayResult, ref: dict[str, np.ndarray], start: float = 0.0, en
     # sideslip variance by first-order propagation from v_x and v_y
     vx, vy = run.x[w, 3], run.x[w, 4]
     J = np.column_stack([-vy, vx]) / (vx**2 + vy**2)[:, None]
-    var = np.einsum("ni,nij,nj->n", J, run.P[np.ix_(np.flatnonzero(w), [3, 4], [3, 4])], J)
+    var = np.einsum("ni,nij,nj->n", J, run.P[w][:, 3:5, 3:5], J)
     out["beta_coverage95"] = float(np.mean(np.abs(e["beta"][w]) <= z95 * np.sqrt(np.maximum(var, 1e-18))))
     out["beta_max"] = float(np.degrees(np.max(np.abs(e["beta"][w]))))
     return out

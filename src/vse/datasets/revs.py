@@ -134,4 +134,5 @@ def driving_segments(log: SensorLog, min_speed: float = 10.0, min_length: float 
 
 def cut(log: SensorLog, start: float, end: float) -> SensorLog:
     parts: dict[str, Any] = {n: getattr(log, n) for n in ("steer", "imu", "wheel", "gnss_pos", "gnss_vel")}
-    return SensorLog(**{n: s.between(start, end) if s is not None else None for n, s in parts.items()})
+    parts = {n: s.between(start, end) if s is not None else None for n, s in parts.items()}
+    return SensorLog(**parts)
