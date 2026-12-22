@@ -3,6 +3,7 @@
 Body frame: x forward, y left, yaw rate r positive counter-clockwise.
 State used by the simulator: [X, Y, psi, vx, vy, r].
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -16,10 +17,10 @@ G = 9.81
 class VehicleParams:
     """Order-of-magnitude values for a combustion/electric FS car with driver."""
 
-    m: float = 280.0        # mass [kg]
-    Iz: float = 130.0       # yaw inertia [kg m^2]
-    lf: float = 0.80        # CoG to front axle [m]
-    lr: float = 0.75        # CoG to rear axle [m]
+    m: float = 280.0  # mass [kg]
+    Iz: float = 130.0  # yaw inertia [kg m^2]
+    lf: float = 0.80  # CoG to front axle [m]
+    lr: float = 0.75  # CoG to rear axle [m]
     # simplified Magic Formula per axle: Fy = mu * Fz * sin(C * atan(B*a - E*(B*a - atan(B*a))))
     Bf: float = 11.0
     Cf: float = 1.45
@@ -27,7 +28,10 @@ class VehicleParams:
     Br: float = 12.0
     Cr: float = 1.45
     Er: float = 0.10
-    c_down: float = 1.2     # aerodynamic downforce coefficient 0.5*rho*Cl*A [N s^2/m^2]
+    # friction of each axle relative to mu (different tyres front and rear, load sensitivity)
+    Df: float = 1.0
+    Dr: float = 1.0
+    c_down: float = 1.2  # aerodynamic downforce coefficient 0.5*rho*Cl*A [N s^2/m^2]
 
     @property
     def L(self) -> float:
@@ -40,7 +44,7 @@ class VehicleParams:
 
     def cornering_stiffness(self, mu: float = 1.0, vx: float = 0.0) -> tuple[float, float]:
         fzf, fzr = self.axle_loads(vx)
-        return self.Bf * self.Cf * mu * fzf, self.Br * self.Cr * mu * fzr
+        return self.Bf * self.Cf * mu * self.Df * fzf, self.Br * self.Cr * mu * self.Dr * fzr
 
 
 def magic_formula(alpha, mu, fz, B, C, E):
@@ -49,7 +53,7 @@ def magic_formula(alpha, mu, fz, B, C, E):
 
 
 def slip_angles(p: VehicleParams, vx, vy, r, delta):
-    vx_s = np.maximum(vx, 1.0)   # avoid the singularity at standstill
+    vx_s = np.maximum(vx, 1.0)  # avoid the singularity at standstill
     af = delta - np.arctan2(vy + p.lf * r, vx_s)
     ar = -np.arctan2(vy - p.lr * r, vx_s)
     return af, ar
@@ -58,8 +62,8 @@ def slip_angles(p: VehicleParams, vx, vy, r, delta):
 def lateral_forces(p: VehicleParams, vx, vy, r, delta, mu):
     af, ar = slip_angles(p, vx, vy, r, delta)
     fzf, fzr = p.axle_loads(vx)
-    fyf = magic_formula(af, mu, fzf, p.Bf, p.Cf, p.Ef)
-    fyr = magic_formula(ar, mu, fzr, p.Br, p.Cr, p.Er)
+    fyf = magic_formula(af, mu * p.Df, fzf, p.Bf, p.Cf, p.Ef)
+    fyr = magic_formula(ar, mu * p.Dr, fzr, p.Br, p.Cr, p.Er)
     return fyf, fyr
 
 

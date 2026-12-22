@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.2.0 (December 2026)
+
+### Added
+- Independent truth: two-track model with combined slip, load transfer and tyre relaxation, 12 regimes, held-out seeds
+- Replay of recorded drives (Revs Vehicle Dynamics Database) with download script, checksums and a small test fixture
+- Protocol with fixed splits, hypotheses and thresholds, held-out results and figures
+- Event-based replay with one time base per sensor, late samples and lost samples
+- Innovation gate, axle friction factors, NEES and coverage over an ensemble, effective number of samples
+- Lock file, type check, format check, coverage limit, comparison of the original results and dependency audit in CI
+
+### Changed
+- `ruff format` applied to all files. Defaults of the original filters are unchanged, and `docs/figures/results.json` is reproduced exactly.
+
+### Known differences, kept for reproducibility
+- The original simulation subtracts the gravity part of body roll from the lateral acceleration. A real sensor adds it. The new sensor model does.
+- The original filter treats the longitudinal acceleration as a pure drive force. `ax_is_accelerometer=True` is the correct form for a real sensor.
+
+## 0.1.0 (December 2026)
+
+- EKF and UKF for sideslip, yaw rate, friction and gyro bias on a simulated Formula Student car
