@@ -1,8 +1,10 @@
-"""Fetch the five recorded outings of the Revs dataset "2013 Targa Sixty-Six" and check them.
+"""Fetch recorded outings of the Revs Vehicle Dynamics Database and check them.
 
-    python scripts/download_revs.py --data-dir data/revs
+    python scripts/download_revs.py --data-dir data/revs                                        # 2013 Targa, 540 MB
+    python scripts/download_revs.py --event revs_2014 --data-dir data/targa2014                 # Ferrari, 1.3 GB
+    python scripts/download_revs.py --event revs_monterey --data-dir data/monterey              # Laguna Seca, 590 MB
 
-Source: https://purl.stanford.edu/yf219gg2055, Open Data Commons Attribution License 1.0, about 540 MB.
+Sources: the addresses in configs/revs*_manifest.json, Open Data Commons Attribution License 1.0.
 """
 
 from __future__ import annotations
@@ -25,11 +27,12 @@ def sha256(path: Path) -> str:
 
 
 def main() -> None:
-    manifest = json.loads((ROOT / "configs" / "revs_manifest.json").read_text())
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data" / "revs")
     ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--event", choices=["revs", "revs_2014", "revs_monterey"], default="revs")
     a = ap.parse_args()
+    manifest = json.loads((ROOT / "configs" / f"{a.event}_manifest.json").read_text())
     a.data_dir.mkdir(parents=True, exist_ok=True)
     bad = []
     for name, info in manifest["files"].items():

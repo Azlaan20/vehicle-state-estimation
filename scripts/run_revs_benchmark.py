@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from vse.consistency import STATES, at_times
-from vse.datasets.revs import RevsOuting, corvette, cut, driving_segments
+from vse.datasets.revs import CARS, RevsOuting, cut, driving_segments
 from vse.filters import FilterTuning
 from vse.replay import SensorLog, Stream, integrate_vy, run_log
 
@@ -76,7 +76,7 @@ def run_outing(job) -> tuple[str, dict[str, list]]:
             if log.gnss_pos is not None and log.gnss_vel is not None:
                 x0[:2] = log.gnss_pos.z[0]
                 x0[2] = np.arctan2(log.gnss_vel.z[0, 1], log.gnss_vel.z[0, 0])  # course, not the true heading
-            run = run_log(v["kind"], log, corvette(**conf["tyres"]), FilterTuning(**tune), x0)
+            run = run_log(v["kind"], log, CARS[conf.get("car", "corvette")](**conf["tyres"]), FilterTuning(**tune), x0)
             q = at_times(ref, run.t)
             w = run.t >= start + WARMUP
             vx, vy = run.x[:, 3], run.x[:, 4]

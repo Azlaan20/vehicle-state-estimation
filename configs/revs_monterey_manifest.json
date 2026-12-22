@@ -1,0 +1,16 @@
+{
+  "source": "https://purl.stanford.edu/tt103jr6546",
+  "base_url": "https://stacks.stanford.edu/file/druid:tt103jr6546/",
+  "licence": "Open Data Commons Attribution License 1.0 (ODC-By)",
+  "downloaded": "2026-12-22",
+  "files": {
+    "20130811_01_01_01_grandsport.mat": {
+      "bytes": 254324599,
+      "sha256": "b01662d22d436557daca1d07cdfa1807bc7a36eda428625ecee999857e84934c"
+    },
+    "20130815_01_01_02_grandsport.mat": {
+      "bytes": 338563821,
+      "sha256": "0c44d57bacaaa487c4524dea8fddcad7382d3be82f495fb63785a149ef728722"
+    }
+  }
+}

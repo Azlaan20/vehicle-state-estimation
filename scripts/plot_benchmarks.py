@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from run_revs_benchmark import corvette
+from run_revs_benchmark import CARS
 from run_twotrack_benchmark import ROOT, START, truth_params, tuning
 
 from vse.consistency import at_times, average_bounds, nees
@@ -46,6 +46,28 @@ def save(fig, out: Path, name: str) -> None:
     fig.tight_layout()
     fig.savefig(out / f"{name}.png")
     plt.close(fig)
+
+
+def fig_second_version(res: dict, out: Path) -> None:
+    """Coverage and error of the first and the second version on the same held-out drives."""
+    names = [*SHORT, "vehicle_mismatch_strong"]
+    y = np.arange(len(names))[::-1]
+    fig, ax = plt.subplots(1, 2, figsize=(9.4, 4.4), sharey=True)
+    for key, a in (("beta_coverage95", ax[0]), ("beta_rmse", ax[1])):
+        old, new = ([res[n][e][key] for n in names] for e in ("ekf_v1", "ekf"))
+        a.hlines(y, old, new, color="0.75", lw=2, zorder=1)
+        a.plot(old, y, "s", color=ORANGE, label="first version", zorder=2)
+        a.plot(new, y, "o", color=BLUE, label="vehicle data uncertain", zorder=3)
+    ax[0].axvline(0.80, color=GREY, ls="--", lw=1)
+    ax[0].text(0.803, y[0] + 0.45, "limit", color=GREY, fontsize=8)
+    ax[0].axvline(0.95, color=GREEN, ls=":", lw=1)
+    ax[0].text(0.953, y[0] + 0.45, "ideal", color=GREEN, fontsize=8)
+    ax[0].set_xlabel("coverage of the 95 % interval")
+    ax[1].set_xlabel("sideslip RMSE [deg]")
+    ax[1].set_xlim(left=0)
+    ax[0].set_yticks(y, [SHORT.get(n, "vehicle data far off") for n in names])
+    ax[1].legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncols=2)
+    save(fig, out, "second_version")
 
 
 def fig_regimes(res: dict, out: Path) -> None:
@@ -131,7 +153,7 @@ def fig_recorded(conf: dict, data_dir: Path, out: Path) -> None:
         x0 = np.zeros(8)
         x0[3] = log.wheel.z[0, 0]
         t = tuning(dict(conf["tuning"], **conf["variants"][v].get("tuning", {})))
-        runs[v] = run_log("ekf", log, corvette(**conf["tyres"]), t, x0)
+        runs[v] = run_log("ekf", log, CARS["corvette"](**conf["tyres"]), t, x0)
     run = runs["ekf"]
     q, t = at_times(ref, run.t), run.t - start
     vx, vy = run.x[:, 3], run.x[:, 4]
@@ -188,6 +210,7 @@ def main() -> None:
     read = lambda p: json.loads((ROOT / p).read_text())
     sim, conf = read("results/twotrack_heldout.json")["regimes"], read("configs/twotrack_benchmark.json")
     fig_regimes(sim, a.out)
+    fig_second_version(read("results/twotrack_v2_heldout.json")["regimes"], a.out)
     fig_nees(sim, conf, a.out)
     fig_outage(conf, a.out)
     fig_recorded_summary(read("results/revs_development.json"), read("results/revs_heldout.json"), a.out)

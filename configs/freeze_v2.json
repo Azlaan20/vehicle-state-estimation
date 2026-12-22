@@ -1,0 +1,22 @@
+{
+ "configs/revs_2014_manifest.json": "c36e9a7d6888e3050b983163f4121de83135160f4662a73a95d3bf67c51dfbae",
+ "configs/revs_ferrari.json": "d8a8325d6bf030027777cc8e9aff381d1ff93b3130d80989b08ae9613671b2b3",
+ "configs/revs_monterey.json": "2fec450500778657fedb0911b6163c262c61bd0dc09c51ee42ccc2e1c64c3f0f",
+ "configs/revs_monterey_manifest.json": "725ef31a6dc263ac71dffad7eb61b66bbaf572c2c91f56ed7d2d2a6f9bcadcbc",
+ "configs/twotrack_benchmark_v2.json": "8cd5a45b56268b7d910a5f84c364311e4245ec9834259edf97d715df426f38ff",
+ "docs/PROTOCOL_V2.md": "10b41ffafc78fe005a95b7859a69555f4da2e4841cb09109a695d758e265a72f",
+ "requirements-lock.txt": "c15981549dd42fbbe132135a7c4c3861ee44a52ab88f19a59cd07aa8688a29ed",
+ "scripts/run_revs_benchmark.py": "d840fe1a40ccacdb36fff14521295fa7a203f9d7b2e8201d5f59e1a2738229c7",
+ "scripts/run_twotrack_benchmark.py": "54674de477a52b4916d8bd10391fab805e4c468bb49369855005f07447fe9a6c",
+ "src/vse/__init__.py": "d3ec82a09bdda8fd1a71c416bc67ee746679ebc9cecc3d38cf6f76e1c21129a9",
+ "src/vse/consistency.py": "680ba14da5b824593252a05ae95681d9496bd8ee1d072b4412871792b399ec13",
+ "src/vse/datasets/__init__.py": "2bb98f69d91144c502e6ae792b346d423073f790a45979050a4f084403e6ae27",
+ "src/vse/datasets/revs.py": "fef74b3ea7b5705d178fc4b695e0c8e2df17c6597b70b811aaf6c05dc9f27332",
+ "src/vse/filters.py": "fa79314be4eee45d7842fb1d693c457964567795e1cc5d87672127ca878bc8a9",
+ "src/vse/model.py": "7a2b3beeade6cd51c22a7d4afb00b77191ca4c4ca1b703356e2244853f608a8d",
+ "src/vse/replay.py": "f5bda520ff4a7956c4362752135e69b0dd3725665b380e20793b716ebcfdd994",
+ "src/vse/run.py": "bf5e9f1aa339ff9ceb5480b5caa3069fa9119b3782b27389b5979798e3b7888f",
+ "src/vse/scenarios.py": "fca288b048d02473be26b8cc84869ccf007c9510030250de8b187d6a7b47e2b3",
+ "src/vse/simulate.py": "dea66f35f0c6a433138b01c320d120f2c94a02b5510beeb88c4cd1bf495344c5",
+ "src/vse/twotrack.py": "f7f1e21e5ba8acac8f0056c164324f25f1961c0025fdd3e38a3769e7b31832af"
+}

@@ -185,7 +185,7 @@ def run_log(
             y, S = out
             nis[stream].append((t, float(y @ np.linalg.solve(S, y)), len(y)))
         if stream == "imu" and (k == 0 or t >= ts[k - 1]):
-            ts[k], xs[k], Ps[k] = t, rep.f.x, rep.f.P
+            ts[k], xs[k], Ps[k] = t, rep.f.x[:8], rep.f.P[:8, :8]
             now = time.perf_counter()
             cost[k] = (now - clock) * 1e6
             if not rep.f.healthy():

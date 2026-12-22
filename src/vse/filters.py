@@ -12,8 +12,9 @@ Jacobians with one batched central-difference evaluation.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
+from typing import Any
 
 import numpy as np
 from scipy.stats import chi2
@@ -22,6 +23,8 @@ from .model import VehicleParams, lateral_acceleration, lateral_forces
 
 N_X = 8
 IDX = {"X": 0, "Y": 1, "psi": 2, "vx": 3, "vy": 4, "r": 5, "mu": 6, "bg": 7}
+# Vehicle data that can be declared uncertain. Relative errors, except cog [m, towards the front axle shorter] and steer [rad].
+CONSIDER = ("m", "Iz", "Bf", "Br", "cog", "steer")
 
 
 @dataclass
@@ -51,13 +54,33 @@ class FilterTuning:
     # of the same sensor the next one is accepted, so a wrong state can recover. None switches the gate off.
     gate: float | None = None
     gate_reset: int = 5
+    # Schmidt-Kalman ("consider") filter: standard deviations of wrong vehicle data, keys from CONSIDER. They widen the
+    # covariance and change the gain, but are never estimated. Empty: the vehicle data count as exact.
+    consider: dict[str, float] = field(default_factory=dict)
     init_std: np.ndarray = field(default_factory=lambda: np.array([0.1, 0.1, 0.05, 0.5, 0.3, 0.05, 0.4, 0.05]))
+
+
+def _uncertain(p: VehicleParams, X: np.ndarray, delta) -> tuple[VehicleParams, Any]:
+    """Vehicle data and steering angle with the errors in the rows after the state, one car per column."""
+    if len(X) == N_X:
+        return p, delta
+    m, iz, bf, br, cog, steer = X[N_X:]
+    changed = {
+        "m": p.m * (1 + m),
+        "Iz": p.Iz * (1 + iz),
+        "Bf": p.Bf * (1 + bf),
+        "Br": p.Br * (1 + br),
+        "lf": p.lf - cog,
+        "lr": p.lr + cog,
+    }
+    return replace(p, **changed), delta + steer
 
 
 def process(
     p: VehicleParams, X: np.ndarray, delta: float, ax: float, dt: float, ax_is_accelerometer: bool = False
 ) -> np.ndarray:
-    """One RK2 step of the filter's motion model. X has shape (8, k)."""
+    """One RK2 step of the filter's motion model. X has shape (8, k), or (14, k) with errors of the vehicle data."""
+    p, delta = _uncertain(p, X, delta)
 
     def deriv(S):
         psi, vx, vy, r, mu = S[2], S[3], S[4], S[5], S[6]
@@ -76,6 +99,7 @@ def process(
 
 
 def h_imu(p: VehicleParams, X: np.ndarray, delta: float) -> np.ndarray:
+    p, delta = _uncertain(p, X, delta)
     vx, vy, r, mu, bg = X[3], X[4], X[5], X[6], X[7]
     return np.vstack([r + bg, lateral_acceleration(p, vx, vy, r, delta, mu), vx])
 
@@ -98,6 +122,14 @@ class _Base:
         self.P = np.diag(tuning.init_std**2)
         if not tuning.estimate_mu:
             self.P[6, 6] = 0.0
+        self._fixed: tuple[int, ...] = ()
+        if tuning.consider:
+            if unknown := set(tuning.consider) - set(CONSIDER):
+                raise ValueError(f"unknown vehicle data {sorted(unknown)}, known are {CONSIDER}")
+            sd = np.array([tuning.consider.get(k, 0.0) for k in CONSIDER])
+            self.x = np.concatenate([self.x, np.zeros(len(sd))])
+            self.P = np.diag(np.concatenate([np.diag(self.P), sd**2]))
+            self._fixed = tuple(range(N_X, len(self.x)))
         self.rejected: dict[str, int] = {}  # number of measurements refused by the gate, per sensor
         self._streak: dict[str, int] = {}
 
@@ -129,7 +161,7 @@ class _Base:
             np.array([t.q_pos, t.q_pos, t.q_psi, t.q_vx, t.q_vy, t.q_r, t.q_mu if t.estimate_mu else 0.0, t.q_bg]) ** 2
             * dt
         )
-        return np.diag(q)
+        return np.diag(np.concatenate([q, np.zeros(len(self.x) - N_X)]))
 
     @property
     def R_imu(self):
@@ -154,13 +186,14 @@ class _Base:
 def _num_jacobian(fun, x: np.ndarray, eps: np.ndarray) -> np.ndarray:
     """Central differences, all 2n perturbations evaluated in one vectorised call."""
     n = len(x)
-    E = np.diag(eps)
+    E = np.diag(eps[:n])
     cols = np.hstack([x[:, None] + E, x[:, None] - E])
     Y = fun(cols)
+    eps = eps[:n]
     return (Y[:, :n] - Y[:, n:]) / (2 * eps[None, :])
 
 
-_EPS = np.array([1e-3, 1e-3, 1e-5, 1e-4, 1e-4, 1e-5, 1e-4, 1e-6])
+_EPS = np.array([1e-3, 1e-3, 1e-5, 1e-4, 1e-4, 1e-5, 1e-4, 1e-6, *[1e-4] * 5, 1e-6])
 
 
 class EKF(_Base):
@@ -178,9 +211,9 @@ class EKF(_Base):
         if self._refuse(sensor, y, S):
             return y, S
         K = self.P @ H.T @ np.linalg.inv(S)
-        K[list(freeze)] = 0.0  # "consider" states: keep them, don't update them
+        K[[*freeze, *self._fixed]] = 0.0  # "consider" states: keep them, don't update them
         self.x = self.x + K @ y
-        I_KH = np.eye(N_X) - K @ H
+        I_KH = np.eye(len(self.x)) - K @ H
         self.P = I_KH @ self.P @ I_KH.T + K @ R @ K.T  # Joseph form is valid for any gain
         self._clip()
         return y, S
@@ -197,6 +230,8 @@ class UKF(_Base):
 
     def __init__(self, p, tuning, x0, alpha=0.5, beta=2.0, kappa=0.0):
         super().__init__(p, tuning, x0)
+        if tuning.consider:
+            raise ValueError("uncertain vehicle data are only supported by the EKF")
         n = N_X
         self.lam = alpha**2 * (n + kappa) - n
         self.Wm = np.full(2 * n + 1, 1.0 / (2 * (n + self.lam)))

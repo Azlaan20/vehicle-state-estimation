@@ -37,6 +37,21 @@ The heading accuracy of such units is about 0.06°, so sideslip differences near
 **Split.** Development: three outings of 22 February 2013. Held out: two outings of 23 February 2013. Only parts of at least 20 s above 10 m/s are scored: 319 s in development and
 **only 115 s in the held-out set**. Same car, same track, dry road, one driver team.
 
+## Second protocol: two more events of the same database
+
+| | 2014 Targa Sixty-Six | 2013 Monterey Motorsports Reunion |
+|---|---|---|
+| Publisher | J. C. Kegelman, L. K. Harbott, J. C. Gerdes (2016), Revs Program at Stanford | the same |
+| Identifier | [purl.stanford.edu/hd122pw0365](https://purl.stanford.edu/hd122pw0365) | [purl.stanford.edu/tt103jr6546](https://purl.stanford.edu/tt103jr6546) |
+| Licence | ODC-By 1.0 | ODC-By 1.0 |
+| Car | 1965 Ferrari 250 LM | 1963 Corvette Grand Sport |
+| Track | Palm Beach International Raceway | Laguna Seca |
+| Checksums | [`revs_2014_manifest.json`](../configs/revs_2014_manifest.json) | [`revs_monterey_manifest.json`](../configs/revs_monterey_manifest.json) |
+| Development | 7 outings of 21 February 2014 | none, settings of 2013 |
+| Held out | 2 outings of 22 February 2014 | 2 outings, 11 and 15 August 2013 |
+
+The Ferrari has a continuous wheel speed signal at the front left. Its tyre values were identified on the development day only.
+
 `tests/fixtures/revs_25s.mat` is a 25 s extract of a development outing for the tests, see its [README](../tests/fixtures/README.md).
 
 ```bash
