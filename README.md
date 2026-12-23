@@ -18,6 +18,16 @@ first simulation, and they show where the method stops working.
 
 **New in 0.4:** six more drives of the race car and new simulation seeds. The limits on real drives are missed again, and it is now clear why.
 
+## At a glance
+
+| | |
+|---|---|
+| **Goal** | Estimate how much a car slides and how slippery the road is, using only standard car sensors |
+| **My role** | Solo project, developed with AI-assisted programming tools |
+| **Result** | All limits met in simulation. On six drives of a real race car the sideslip error was 0.58° without GNSS, the target of 0.30° was missed |
+| **What I learned** | The unscented Kalman filter, and how it compares with the extended one on the same data |
+| **Technology stack** | Python, NumPy, SciPy, GitHub Actions |
+
 ## Third test: six new drives
 
 [Protocol](docs/PROTOCOL_V3.md) committed before scoring, scored once: **13 of 15 criteria met**. Details: [evaluation](docs/EVALUATION.md#9-third-protocol-six-new-drives-new-seeds).
