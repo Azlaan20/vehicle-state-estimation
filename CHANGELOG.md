@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 (December 2026)
+
+### Added
+- `vse.heading`: sideslip from the GNSS course and a heading that the tyre model calibrates only where it is reliable
+- [Fourth protocol](docs/PROTOCOL_V4.md), benchmark with ablations, seven tests
+
+### Result
+- Recorded drives with GNSS: Ferrari 0.27°, limit 0.30° met. Corvette at Laguna Seca **0.50°, missed**. The error is lower than before in 7 of 8 drives, but a spin threw the heading off in one
+- A check for spins was added afterwards. It gives 0.33° there, which is still above the limit and does not count as a test
+- Without GNSS nothing changed: 0.58°, missed
+
 ## 0.4.0 (December 2026)
 
 ### Added

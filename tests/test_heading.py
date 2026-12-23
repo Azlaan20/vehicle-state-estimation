@@ -70,6 +70,27 @@ def test_causal_and_uncertainty_grows_without_gnss():
     assert part.beta_sd[-1] > 2 * part.beta_sd[5900] and part.since_gnss[-1] > 59
 
 
+def test_rolling_backwards_does_not_spoil_the_heading():
+    """Found on a recorded drive: after a spin the course points against the heading for some seconds."""
+    log, beta = drive()
+    v = log.gnss_vel
+    z = v.z.copy()
+    z[(v.t > 60) & (v.t < 63)] *= -1
+    turned = SensorLog(log.steer, log.imu, log.wheel, None, Stream(v.t, z))
+    late = log.imu.t > 64
+    rms = lambda tuning: np.sqrt(np.mean(np.degrees(run_heading(turned, CAR, tuning).beta - beta)[late] ** 2))
+    assert rms(HeadingTuning()) < 0.1 < rms(HeadingTuning(gate=None))
+
+
+def test_lost_heading_starts_again():
+    log, beta = drive()
+    imu = log.imu.z.copy()
+    imu[5000:5010, 0] += 20.0  # one wrong gyro burst turns the integrated heading by about 115 degrees
+    r = run_heading(SensorLog(log.steer, Stream(log.imu.t, imu), log.wheel, None, log.gnss_vel), CAR)
+    late = r.t > 80
+    assert np.sqrt(np.mean(np.degrees(r.beta - beta)[late] ** 2)) < 0.5
+
+
 def test_needs_gnss_and_sensible_settings():
     log, _ = drive(seconds=5)
     with pytest.raises(ValueError, match="GNSS"):

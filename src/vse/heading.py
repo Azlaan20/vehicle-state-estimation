@@ -35,6 +35,10 @@ class HeadingTuning:
     r_beta: float = 0.002  # what remains when the heading is known [rad]
     rear_stiffness: float = 0.75  # factor on the slope of the rear tyre curve
     min_speed: float = 6.0  # below this speed the tyre model is not used [m/s]
+    # A car that spins or rolls backwards has a course far from its heading. Such samples are left out, but after
+    # ``gate_reset`` of them in a row the heading starts again. None switches the check off (as in the scored run).
+    gate: float | None = 5.0  # in standard deviations
+    gate_reset: int = 50
 
     def __post_init__(self) -> None:
         if self.min_speed <= 0 or self.rear_stiffness <= 0 or min(self.r_model, self.r_beta) <= 0:
@@ -79,7 +83,7 @@ def run_heading(log: SensorLog, p: VehicleParams, tuning: HeadingTuning | None =
     gyro = turned = 0.0  # integrated yaw rate, total and since the last prediction
     last = last_gnss = course = speed = yaw_rate = ay = float("nan")
     predicted = float("nan")
-    k = 0
+    k = refused = 0
     for _, t, stream, z in log.events():
         if stream == "imu":
             if np.isfinite(last):
@@ -110,8 +114,18 @@ def run_heading(log: SensorLog, p: VehicleParams, tuning: HeadingTuning | None =
             if first:
                 x[0], y = y, 0.0
             sd = tu.r_model + tu.r_model_ay * abs(ay) / G + tu.r_model_yaw * abs(yaw_rate)
-            gain = P[:, 0] / (P[0, 0] + sd**2 * max(1.0, 2 * tu.correlation / max(dt, 1e-3)))
-            x = x + gain * wrap(y)
+            y, S = wrap(y), P[0, 0] + sd**2 * max(1.0, 2 * tu.correlation / max(dt, 1e-3))
+            if tu.gate is not None and abs(y) > tu.gate * np.sqrt(S):
+                refused += 1
+                if refused < tu.gate_reset:
+                    continue
+                x[0], y = x[0] + y, 0.0  # really lost: keep bias and scale, start the heading again
+                P[0], P[:, 0] = 0.0, 0.0
+                P[0, 0] = tu.init_heading**2
+                S = P[0, 0] + sd**2
+            refused = 0
+            gain = P[:, 0] / S
+            x = x + gain * y
             P = P - np.outer(gain, P[0])
             P = (P + P.T) / 2
     return HeadingResult(*out[:, :k])

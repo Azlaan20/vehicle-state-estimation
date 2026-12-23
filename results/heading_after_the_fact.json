@@ -1,0 +1,153 @@
+{
+ "split": "heldout",
+ "groups": {
+  "monterey": {
+   "heading_with_spin_check": {
+    "samples": 422044,
+    "beta_rmse_deg": 0.33054508743608435,
+    "beta_bias_deg": 0.21570801539789305,
+    "beta_rmse_deg_reference_offset_removed": 0.28209804543769756,
+    "beta_p95_abs_deg": 0.6766948529072884,
+    "beta_max_abs_deg": 2.6634106393551185,
+    "beta_coverage95": 0.9740335130934216,
+    "half_width95_deg": 0.6496916512863324,
+    "normalised_error_squared": 0.8355771405482991,
+    "beta_rmse_deg_ay_0_3": 0.26488010690583214,
+    "beta_rmse_deg_ay_3_7": 0.32847488980726836,
+    "beta_rmse_deg_ay_7_99": 0.4418571749798213,
+    "per_drive": {
+     "20130810_01_01_01_grandsport": {
+      "beta_rmse_deg": 0.2855622885215329,
+      "beta_bias_deg": 0.19219777504075555,
+      "beta_coverage95": 0.9864313933381297
+     },
+     "20130810_02_01_01_grandsport": {
+      "beta_rmse_deg": 0.30418514225574333,
+      "beta_bias_deg": 0.1629181191030469,
+      "beta_coverage95": 0.9793129546314594
+     },
+     "20130811_02_01_01_grandsport": {
+      "beta_rmse_deg": 0.3833138059347726,
+      "beta_bias_deg": 0.2897293078765131,
+      "beta_coverage95": 0.9518756515380187
+     },
+     "20130816_01_01_02_grandsport": {
+      "beta_rmse_deg": 0.3685307845470577,
+      "beta_bias_deg": 0.2947813743591111,
+      "beta_coverage95": 0.9780810851032166
+     },
+     "20130817_01_01_02_grandsport": {
+      "beta_rmse_deg": 0.28304129883115464,
+      "beta_bias_deg": 0.14664013825098446,
+      "beta_coverage95": 0.9885785908431564
+     },
+     "20130817_02_01_02_grandsport": {
+      "beta_rmse_deg": 0.37777716642650727,
+      "beta_bias_deg": 0.2663759197166111,
+      "beta_coverage95": 0.9543980419152517
+     }
+    }
+   },
+   "heading": {
+    "samples": 422044,
+    "beta_rmse_deg": 0.4958412075021136,
+    "beta_bias_deg": 0.27335599327665,
+    "beta_rmse_deg_reference_offset_removed": 0.4666827730092026,
+    "beta_p95_abs_deg": 0.8669189392421438,
+    "beta_max_abs_deg": 5.514095397580022,
+    "beta_coverage95": 0.9359782392357195,
+    "half_width95_deg": 0.6496856817738773,
+    "normalised_error_squared": 1.5558351138891284,
+    "beta_rmse_deg_ay_0_3": 0.348223406549687,
+    "beta_rmse_deg_ay_3_7": 0.52627578601833,
+    "beta_rmse_deg_ay_7_99": 0.6911052944197379,
+    "per_drive": {
+     "20130810_01_01_01_grandsport": {
+      "beta_rmse_deg": 0.2855622885215329,
+      "beta_bias_deg": 0.19219777504075555,
+      "beta_coverage95": 0.9864313933381297
+     },
+     "20130810_02_01_01_grandsport": {
+      "beta_rmse_deg": 0.30418514225574333,
+      "beta_bias_deg": 0.1629181191030469,
+      "beta_coverage95": 0.9793129546314594
+     },
+     "20130811_02_01_01_grandsport": {
+      "beta_rmse_deg": 0.3833138059347726,
+      "beta_bias_deg": 0.2897293078765131,
+      "beta_coverage95": 0.9518756515380187
+     },
+     "20130816_01_01_02_grandsport": {
+      "beta_rmse_deg": 0.3685307845470577,
+      "beta_bias_deg": 0.2947813743591111,
+      "beta_coverage95": 0.9780810851032166
+     },
+     "20130817_01_01_02_grandsport": {
+      "beta_rmse_deg": 0.9444638612002172,
+      "beta_bias_deg": 0.4892821760199659,
+      "beta_coverage95": 0.7623896235582407
+     },
+     "20130817_02_01_02_grandsport": {
+      "beta_rmse_deg": 0.37777716642650727,
+      "beta_bias_deg": 0.2663759197166111,
+      "beta_coverage95": 0.9543980419152517
+     }
+    }
+   }
+  },
+  "ferrari": {
+   "heading_with_spin_check": {
+    "samples": 110130,
+    "beta_rmse_deg": 0.2714558531982333,
+    "beta_bias_deg": -0.012043633819437127,
+    "beta_rmse_deg_reference_offset_removed": 0.2706574589260046,
+    "beta_p95_abs_deg": 0.5138452211301638,
+    "beta_max_abs_deg": 2.671264878410541,
+    "beta_coverage95": 0.9856714791609915,
+    "half_width95_deg": 0.7511185296487969,
+    "normalised_error_squared": 0.6296645386230308,
+    "beta_rmse_deg_ay_0_3": 0.25543822880829165,
+    "beta_rmse_deg_ay_3_7": 0.2542620522069668,
+    "beta_rmse_deg_ay_7_99": 0.300331135601572,
+    "per_drive": {
+     "20140222_01_01_03_250lm": {
+      "beta_rmse_deg": 0.28288044482734015,
+      "beta_bias_deg": 0.01137112653722544,
+      "beta_coverage95": 0.9819571357368334
+     },
+     "20140222_02_01_03_250lm": {
+      "beta_rmse_deg": 0.25701240457283203,
+      "beta_bias_deg": -0.04026418700060493,
+      "beta_coverage95": 0.990148177813376
+     }
+    }
+   },
+   "heading": {
+    "samples": 110130,
+    "beta_rmse_deg": 0.2714558531982333,
+    "beta_bias_deg": -0.012043633819437127,
+    "beta_rmse_deg_reference_offset_removed": 0.2706574589260046,
+    "beta_p95_abs_deg": 0.5138452211301638,
+    "beta_max_abs_deg": 2.671264878410541,
+    "beta_coverage95": 0.9856714791609915,
+    "half_width95_deg": 0.7511185296487969,
+    "normalised_error_squared": 0.6296645386230308,
+    "beta_rmse_deg_ay_0_3": 0.25543822880829165,
+    "beta_rmse_deg_ay_3_7": 0.2542620522069668,
+    "beta_rmse_deg_ay_7_99": 0.300331135601572,
+    "per_drive": {
+     "20140222_01_01_03_250lm": {
+      "beta_rmse_deg": 0.28288044482734015,
+      "beta_bias_deg": 0.01137112653722544,
+      "beta_coverage95": 0.9819571357368334
+     },
+     "20140222_02_01_03_250lm": {
+      "beta_rmse_deg": 0.25701240457283203,
+      "beta_bias_deg": -0.04026418700060493,
+      "beta_coverage95": 0.990148177813376
+     }
+    }
+   }
+  }
+ }
+}

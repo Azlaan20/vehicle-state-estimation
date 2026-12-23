@@ -39,7 +39,7 @@ V3 = (
 
 
 # The release number was raised after the run. It is the only accepted difference.
-RELEASE = (b'__version__ = "0.4.0"', b'__version__ = "0.3.0"')
+RELEASE = (b'__version__ = "0.5.0"', b'__version__ = "0.3.0"')
 
 
 def fingerprint(files: tuple[str, ...], leave_out: set[str]) -> dict[str, str]:
