@@ -13,14 +13,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "configs" / "freeze_v2.json"
+TARGET = ROOT / "configs" / "freeze_v3.json"
 FILES = (
-    "docs/PROTOCOL_V2.md",
-    "configs/twotrack_benchmark_v2.json",
-    "configs/revs_ferrari.json",
-    "configs/revs_monterey.json",
-    "configs/revs_2014_manifest.json",
-    "configs/revs_monterey_manifest.json",
+    "docs/PROTOCOL_V3.md",
+    "configs/twotrack_benchmark_v3.json",
+    "configs/revs_monterey_v3.json",
+    "configs/revs_monterey_2_manifest.json",
     "requirements-lock.txt",
     "scripts/run_twotrack_benchmark.py",
     "scripts/run_revs_benchmark.py",

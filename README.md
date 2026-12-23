@@ -121,10 +121,10 @@ python scripts/run_experiments.py          # all figures + results.json (~1.5 mi
 ```python
 from vse import simulate_truth, make_measurements, run_filter
 
-truth = simulate_truth()                   # 62 s dry → wet test programme
+truth = simulate_truth()  # 62 s dry → wet test programme
 meas = make_measurements(truth, seed=0)
-log = run_filter("ukf", meas, truth)       # or "ekf"
-print(log.beta[-5:], log.x[-1, 6])         # sideslip [rad], friction estimate
+log = run_filter("ukf", meas, truth)  # or "ekf"
+print(log.beta[-5:], log.x[-1, 6])  # sideslip [rad], friction estimate
 ```
 
 ## Repository layout
