@@ -18,6 +18,7 @@ pytest -q
 | Recorded drives | `python scripts/download_revs.py`, then `python scripts/run_revs_benchmark.py --split heldout --out out/revs.json` | download 540 MB, then a few minutes |
 | compare | `python scripts/check_results.py out/revs.json results/revs_heldout.json --skip step_us` | - |
 | Second protocol | the commands at the end of [PROTOCOL_V2.md](PROTOCOL_V2.md), `python scripts/freeze.py` checks the frozen files | about 20 minutes, 9 processes |
+| Fourth protocol | `python scripts/run_heading_benchmark.py --split heldout --out out/heading.json`. At commit `bf2133e` it gives `results/heading_heldout.json`. Now add `--config configs/heading_after_the_fact.json` for both versions | 1 minute, 5 processes |
 | Figures | `python scripts/plot_benchmarks.py` | 1 minute |
 
 CI runs the tests (with 25 s of recorded data), the original results, and a small part of the independent-truth benchmark. The full benchmarks run locally.

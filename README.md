@@ -16,7 +16,7 @@ first simulation, and they show where the method stops working.
 
 **New in 0.3:** the filter knows that its vehicle data can be wrong. Its intervals now hold what they promise in simulation, and a second car and a second track show that the error on real drives is larger than first measured.
 
-**New in 0.4:** six more drives of the race car and new simulation seeds. The limits on real drives are missed again, and it is now clear why.
+**New in 0.5:** a second estimator for cars with GNSS. It lowers the error in 7 of 8 recorded drives, but the limit on the race car is [missed again](docs/EVALUATION.md#fourth-test-heading-calibrated-on-straights).
 
 ## At a glance
 

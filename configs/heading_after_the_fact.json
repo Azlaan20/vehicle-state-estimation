@@ -1,0 +1,58 @@
+{
+ "note": "Repetition after the scored run of protocol 4, with the check for spins. Not a test: the check was added because of one of these drives.",
+ "groups": {
+  "monterey": {
+   "settings": "revs_monterey_v3.json",
+   "folder": "monterey",
+   "development": [
+    "20130811_01_01_01_grandsport",
+    "20130815_01_01_02_grandsport"
+   ],
+   "heldout": [
+    "20130810_01_01_01_grandsport",
+    "20130810_02_01_01_grandsport",
+    "20130811_02_01_01_grandsport",
+    "20130816_01_01_02_grandsport",
+    "20130817_01_01_02_grandsport",
+    "20130817_02_01_02_grandsport"
+   ]
+  },
+  "palm_beach": {
+   "settings": "revs_benchmark.json",
+   "folder": "revs",
+   "development": [
+    "20130222_01_01_03_grandsport",
+    "20130222_01_02_03_grandsport",
+    "20130222_02_01_03_grandsport",
+    "20130223_01_01_03_grandsport",
+    "20130223_01_02_03_grandsport"
+   ],
+   "heldout": []
+  },
+  "ferrari": {
+   "settings": "revs_ferrari.json",
+   "folder": "targa2014",
+   "development": [
+    "20140221_01_01_03_250lm",
+    "20140221_01_02_03_250lm",
+    "20140221_02_01_03_250lm",
+    "20140221_03_01_03_250lm",
+    "20140221_03_02_03_250lm",
+    "20140221_03_03_03_250lm",
+    "20140221_04_01_03_250lm"
+   ],
+   "heldout": [
+    "20140222_01_01_03_250lm",
+    "20140222_02_01_03_250lm"
+   ]
+  }
+ },
+ "variants": {
+  "heading_with_spin_check": {},
+  "heading": {
+   "tuning": {
+    "gate": null
+   }
+  }
+ }
+}

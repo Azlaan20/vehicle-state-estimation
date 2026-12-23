@@ -198,3 +198,42 @@ Friction estimate, yaw inertia, tyre forces, wheel loads, large sideslip, wet ro
 ## 10. Review
 
 No independent person has reviewed the protocol, the code or the interpretation yet.
+
+## Fourth test: heading calibrated on straights
+
+[Protocol](PROTOCOL_V4.md), committed before the run (`bf2133e`). Six drives of the Corvette and two of the Ferrari, all with GNSS. They had been scored before with other filters, so this is **not a fresh test**.
+
+| | Criterion | Corvette, 6 drives | Ferrari, 2 drives | Met |
+|---|---|---|---|---|
+| H1 | RMSE ≤ 0.30° | **0.50°** (before: 0.39°) | 0.27° (before: 0.29°) | **no** |
+| H2 | coverage ≥ 0.75 | 0.94 (before: 0.74) | 0.99 | yes |
+| H3 | half width ≤ 1.0° | 0.65° | 0.75° | yes |
+| H4 | better than the eight-state filter in ≥ 6 of 8 drives | 5 of 6 | 2 of 2 | yes |
+
+| Drive | Eight-state filter | New estimator | With the later spin check |
+|---|---|---|---|
+| 10 August, 1 | 0.37° | 0.29° | 0.29° |
+| 10 August, 2 | 0.34° | 0.30° | 0.30° |
+| 11 August, 2 | 0.47° | 0.38° | 0.38° |
+| 16 August | 0.39° | 0.37° | 0.37° |
+| **17 August, 1** | 0.33° | **0.94°** | 0.28° |
+| 17 August, 2 | 0.46° | 0.38° | 0.38° |
+| Together | 0.39° | **0.50°** | 0.33° |
+
+**What went wrong.** On 17 August the car spun and rolled backwards at up to 9 m/s. The course then points against the heading. The estimator took this for a wrong heading and changed its gyro scale to explain it.
+Every corner afterwards was off. A check now leaves out such samples (`gate` in `HeadingTuning`), and two tests cover it. The right column was calculated **after the fact**, because one of these drives led to the check.
+`gate=None` gives the scored values exactly.
+
+**What still separates 0.33° from 0.30°.** The reference itself is off by about 0.1° in five of the six drives, seen while driving straight. Without this offset the error is 0.28°. Above 7 m/s² it is 0.44°, and the gyro
+integrated over 35 s moves against the reference by 0.1° to 0.2°.
+
+| Variant, Corvette, scored run | RMSE |
+|---|---|
+| Start again in every segment | 0.38° |
+| No gyro scale | 0.37° |
+| Same model noise everywhere | 0.50°, Ferrari 0.76° |
+| Published tyre slope | 0.52° |
+| 0.05 m/s of independent noise on the GNSS velocity | 0.51° |
+
+The gyro scale helped on the development drives and did harm here. No further change was made, because every recording with a reference has now been used. **B1 stays missed**: 0.58° without GNSS and 0.39° with it for
+the eight-state filter, 0.50° for the new one.
