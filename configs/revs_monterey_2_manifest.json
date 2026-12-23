@@ -1,0 +1,32 @@
+{
+  "source": "https://purl.stanford.edu/tt103jr6546",
+  "base_url": "https://stacks.stanford.edu/file/druid:tt103jr6546/",
+  "licence": "Open Data Commons Attribution License 1.0 (ODC-By)",
+  "downloaded": "2026-12-23",
+  "files": {
+    "20130810_01_01_01_grandsport.mat": {
+      "bytes": 450773306,
+      "sha256": "45ea488f6ebadc9c3ebcdf59a2007d4f5e5dc3c1dfa05ebc41f85a90dec15c8e"
+    },
+    "20130810_02_01_01_grandsport.mat": {
+      "bytes": 422375612,
+      "sha256": "0b66cd19574bd2acfe58f89feeb6b242db1ddf890b47cf49d0c04cd2b3892d1a"
+    },
+    "20130811_02_01_01_grandsport.mat": {
+      "bytes": 414795390,
+      "sha256": "35f67fbc283794aa9c994d91e24382c687ab25b521b0d2a0fdc73a806872fe86"
+    },
+    "20130816_01_01_02_grandsport.mat": {
+      "bytes": 435934277,
+      "sha256": "f72f77334a84b47c5457f89ec26a1265d0eb6b8d6b2d001e83a7fe8015622055"
+    },
+    "20130817_01_01_02_grandsport.mat": {
+      "bytes": 467502794,
+      "sha256": "fee1c2d76899e4983f6a68c874fc3cc03dd1ad1448f4daadc05d1735cef4a8d0"
+    },
+    "20130817_02_01_02_grandsport.mat": {
+      "bytes": 487174431,
+      "sha256": "f2117f1d6b6a1ea1d2c6323d3f39f23dd070fa915f3d3634b1d83bb49dc6aee8"
+    }
+  }
+}

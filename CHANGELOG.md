@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 (December 2026)
+
+### Added
+- Third protocol with a freeze file, new simulation seeds and six more recorded drives
+- Less weight for the lateral acceleration when GNSS is used
+- Report of the error with the offset of the reference removed
+
+### Result
+- Simulation: 11 of 11 criteria met. Recorded drives: 0.58° without and 0.39° with GNSS, limit 0.30° missed again. The coverage is missed too, 0.62 and 0.74 instead of 0.75
+
 ## 0.3.0 (December 2026)
 
 ### Added

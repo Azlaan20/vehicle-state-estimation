@@ -1,6 +1,7 @@
-"""Check the criteria of docs/PROTOCOL_V2.md against the stored results.
+"""Check the criteria of docs/PROTOCOL_V2.md and PROTOCOL_V3.md against the stored results.
 
 python scripts/evaluate_v2.py --out results/criteria_v2.json
+python scripts/evaluate_v2.py --protocol 3 --out results/criteria_v3.json
 """
 
 from __future__ import annotations
@@ -10,7 +11,10 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORDED = {"C1 Ferrari": "ferrari", "C2 Laguna Seca": "monterey"}
+PROTOCOLS = {
+    2: ("twotrack_v2", {"C1 Ferrari": "ferrari", "C2 Laguna Seca": "monterey"}),
+    3: ("twotrack_v3", {"C3 Laguna Seca, six new drives": "monterey_v3"}),
+}
 
 
 def simulation(r: dict, est: str) -> dict:
@@ -69,10 +73,22 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", type=Path, default=ROOT / "results")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--protocol", type=int, choices=PROTOCOLS, default=2)
     a = ap.parse_args()
-    sim = json.loads((a.results / "twotrack_v2_heldout.json").read_text())["regimes"]
-    data = {c: json.loads((a.results / f"{f}_heldout.json").read_text()) for c, f in RECORDED.items()}
-    report: dict = {e: {**simulation(sim, e), **recordings(data, e)} for e in ("ekf", "ekf_v1")}
+    simulated, recorded = PROTOCOLS[a.protocol]
+    sim = json.loads((a.results / f"{simulated}_heldout.json").read_text())["regimes"]
+    data = {c: json.loads((a.results / f"{f}_heldout.json").read_text()) for c, f in recorded.items()}
+    if a.protocol == 3:
+        report: dict = {
+            "ekf": {**simulation(sim, "ekf"), **recordings(data, "ekf")},
+            "ekf_v1": simulation(sim, "ekf_v1"),
+        }
+        text = json.dumps(report, indent=1)
+        if a.out:
+            a.out.write_text(text + "\n", newline="\n")
+        print(text)
+        return
+    report = {e: {**simulation(sim, e), **recordings(data, e)} for e in ("ekf", "ekf_v1")}
     h7 = {}
     for c, d in data.items():
         for s in ("", "_gnss"):

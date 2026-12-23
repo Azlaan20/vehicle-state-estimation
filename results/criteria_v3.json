@@ -1,0 +1,126 @@
+{
+ "ekf": {
+  "A1": {
+   "met": true,
+   "rmse_deg": 0.2105766890947277
+  },
+  "A2": {
+   "met": true,
+   "nees": 2.5590006999591974,
+   "coverage": 0.9679140422378657
+  },
+  "A3": {
+   "met": true,
+   "low_friction": 0.16519470663825528,
+   "friction_step": 0.17246903922377976
+  },
+  "A4": {
+   "met": true,
+   "vehicle_mismatch": 0.9320118562430529,
+   "sensor_errors": 0.8342472520686673,
+   "brake_and_drive_in_corners": 0.9314684451031247
+  },
+  "A5": {
+   "met": true,
+   "rmse_deg": 0.2530758390369444,
+   "position_m": 0.7349403587624029,
+   "never": 0
+  },
+  "A6": {
+   "met": true,
+   "lost_samples": 0.9840312001685658,
+   "late_and_jittered": 1.0478715899718565
+  },
+  "A7": {
+   "met": true,
+   "ratio": 0.15898676549771237
+  },
+  "A8": {
+   "met": true,
+   "failed": 0
+  },
+  "V1": {
+   "met": true,
+   "coverage": 0.8784241076942075
+  },
+  "V2": {
+   "met": true,
+   "half_width_deg": 0.4085449954086397
+  },
+  "V3": {
+   "met": true,
+   "new_deg": 0.24624159031998608,
+   "old_deg": 0.4135173068963587
+  },
+  "B1": {
+   "met": false,
+   "rmse_deg": {
+    "C3 Laguna Seca, six new drives, ekf": 0.579781375610848,
+    "C3 Laguna Seca, six new drives, ekf_gnss": 0.3928202923322809
+   }
+  },
+  "B2": {
+   "met": true,
+   "worse_than_a_baseline": []
+  },
+  "B3": {
+   "met": false,
+   "coverage": {
+    "C3 Laguna Seca, six new drives, ekf": 0.6197458084939012,
+    "C3 Laguna Seca, six new drives, ekf_gnss": 0.7403754110945778
+   }
+  },
+  "B5": {
+   "met": true,
+   "invalid_share": {
+    "C3 Laguna Seca, six new drives, ekf": 0.0,
+    "C3 Laguna Seca, six new drives, ekf_gnss": 0.0
+   }
+  }
+ },
+ "ekf_v1": {
+  "A1": {
+   "met": true,
+   "rmse_deg": 0.1605277890921858
+  },
+  "A2": {
+   "met": true,
+   "nees": 2.752360056543293,
+   "coverage": 0.9297641101642582
+  },
+  "A3": {
+   "met": true,
+   "low_friction": 0.15735354446575592,
+   "friction_step": 0.15698504855969164
+  },
+  "A4": {
+   "met": false,
+   "vehicle_mismatch": 0.6879585031493145,
+   "sensor_errors": 0.7014573298752624,
+   "brake_and_drive_in_corners": 0.8983450660738547
+  },
+  "A5": {
+   "met": true,
+   "rmse_deg": 0.2174902467466379,
+   "position_m": 0.6679657471295796,
+   "never": 0
+  },
+  "A6": {
+   "met": true,
+   "lost_samples": 1.0017242663830868,
+   "late_and_jittered": 1.02718993267851
+  },
+  "A8": {
+   "met": true,
+   "failed": 0
+  },
+  "V1": {
+   "met": false,
+   "coverage": 0.6250957144621465
+  },
+  "V2": {
+   "met": true,
+   "half_width_deg": 0.29615544394536203
+  }
+ }
+}

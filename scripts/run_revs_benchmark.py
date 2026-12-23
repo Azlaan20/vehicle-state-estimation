@@ -26,6 +26,7 @@ from vse.filters import FilterTuning
 from vse.replay import SensorLog, Stream, integrate_vy, run_log
 
 ROOT = Path(__file__).resolve().parents[1]
+STRAIGHT = {"yaw_rate": 0.02, "ay": 0.6, "speed": 12.0}  # [rad/s, m/s², m/s] limits for "driving straight"
 WARMUP = 3.0  # [s] at the start of every segment, not scored
 
 
@@ -49,11 +50,23 @@ def spoil(log: SensorLog, fault: dict, start: float) -> SensorLog:
     return SensorLog(log.steer, imu, log.wheel, gp, gv)
 
 
+def reference_offset(ref: dict[str, np.ndarray]) -> float:
+    """Mean reference sideslip while driving straight [rad]. It should be about zero, so this is an error of the reference
+    (alignment of its two antennas in the car). Used for a second, clearly labelled score only."""
+    w = (
+        (np.abs(ref["r"]) < STRAIGHT["yaw_rate"])
+        & (np.abs(ref["ay"]) < STRAIGHT["ay"])
+        & (ref["vx"] > STRAIGHT["speed"])
+    )
+    return float(ref["beta"][w].mean()) if w.any() else 0.0
+
+
 def run_outing(job) -> tuple[str, dict[str, list]]:
     """Error samples of every variant for one outing."""
     name, path, conf = job
     outing = RevsOuting(path)
     ref, full = outing.reference(), outing.sensors(conf["wheel_circumference_m"])
+    offset = reference_offset(ref)
     out: dict[str, list] = {}
     for start, end in driving_segments(full, conf["min_speed_mps"], conf["min_length_s"]):
         base = cut(full, start, end)
@@ -67,6 +80,7 @@ def run_outing(job) -> tuple[str, dict[str, list]]:
                 beta = np.arctan2(vy, vx) if v["kind"] == "integration" else np.zeros_like(t)
                 w = t >= start + WARMUP
                 row = {"beta": beta - q["beta"], "ay": q["ay"], "speed": q["vx"]}
+                row["offset"] = np.full(len(t), offset)
                 out.setdefault(variant, []).append({k: x[w] for k, x in row.items()})
                 continue
             tune = dict(conf["tuning"], **v.get("tuning", {}))
@@ -98,6 +112,7 @@ def run_outing(job) -> tuple[str, dict[str, list]]:
             row["gated"] = np.full(len(run.t), sum(run.rejected.values()) / len(run.t))
             row["invalid"] = np.full(len(run.t), run.failures / len(run.t))
             row["step_us"] = run.step_us
+            row["offset"] = np.full(len(run.t), offset)
             out.setdefault(variant, []).append({k: x[w] for k, x in row.items()})
     return name, out
 
@@ -110,6 +125,7 @@ def score(parts: list[dict[str, np.ndarray]]) -> dict[str, float]:
         "samples": len(b),
         "beta_rmse_deg": rms(b),
         "beta_bias_deg": float(b.mean()),
+        "beta_rmse_deg_reference_offset_removed": rms(b + np.degrees(a["offset"])),
         "beta_p95_abs_deg": float(np.percentile(np.abs(b), 95)),
         "beta_max_abs_deg": float(np.abs(b).max()),
     }
@@ -164,6 +180,7 @@ def main() -> None:
             n: score(parts)["beta_rmse_deg"] for n, parts in by_outing.items()
         }
     first = next(iter(data.values()))
+    res["reference_offset_deg"] = {n: float(np.degrees(p[0]["offset"][0])) for n, p in first.items()}
     res["segments"] = {n: len(p) for n, p in first.items()}
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

@@ -52,6 +52,8 @@ The heading accuracy of such units is about 0.06°, so sideslip differences near
 
 The Ferrari has a continuous wheel speed signal at the front left. Its tyre values were identified on the development day only.
 
+**Third protocol:** the six other Corvette files of the same 2013 event, 10 to 17 August, all held out ([`revs_monterey_2_manifest.json`](../configs/revs_monterey_2_manifest.json)). The settings were not changed for them.
+
 `tests/fixtures/revs_25s.mat` is a 25 s extract of a development outing for the tests, see its [README](../tests/fixtures/README.md).
 
 ```bash
