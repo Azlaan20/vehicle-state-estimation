@@ -16,6 +16,21 @@ first simulation, and they show where the method stops working.
 
 **New in 0.3:** the filter knows that its vehicle data can be wrong. Its intervals now hold what they promise in simulation, and a second car and a second track show that the error on real drives is larger than first measured.
 
+**New in 0.4:** six more drives of the race car and new simulation seeds. The limits on real drives are missed again, and it is now clear why.
+
+## Third test: six new drives
+
+[Protocol](docs/PROTOCOL_V3.md) committed before scoring, scored once: **13 of 15 criteria met**. Details: [evaluation](docs/EVALUATION.md#9-third-protocol-six-new-drives-new-seeds).
+
+| Corvette, Laguna Seca, 70 minutes in 6 drives | Without GNSS | With GNSS | Limit |
+|---|---|---|---|
+| sideslip RMSE (always zero: 1.16°) | **0.58°, missed** | **0.39°, missed** | 0.30° |
+| the 95 % interval holds | **62 %, missed** | **74 %, missed** | 75 % |
+
+In simulation all 11 criteria are met again on new seeds. On the real car the filter is better than both simple methods in each drive, but it is neither as accurate nor as sure as it says. Better tyre curves would not reach the limit without GNSS: a direct fit of sideslip to the sensor signals still had 0.46° to 0.57° error on drives it had not seen.
+
+<p align="center"><img src="docs/figures/benchmarks/six_drives.png" width="700"></p>
+
 ## Results of the second version
 
 [Protocol](docs/PROTOCOL_V2.md) committed before scoring, scored once: **14 of 15 criteria met**. Details: [evaluation](docs/EVALUATION.md#8-second-protocol-uncertain-vehicle-data-a-second-car-a-second-track).
@@ -149,7 +164,8 @@ tests/                       physics, Jacobian, replay, dataset, accuracy and co
 ## Limitations and next steps
 
 - The estimator has no load transfer and no combined slip. The two-track truth has both, so their effect is part of the results above.
-- The error on recorded drives is about 0.5° without GNSS and grows above 7 m/s² lateral acceleration. Next step: a tyre curve with more freedom near the limit.
+- The error on recorded drives is 0.5° to 0.6° without GNSS and grows above 7 m/s² lateral acceleration. The sensor signals do not hold enough information for 0.30°. A sensor for the speed over ground or a second GNSS antenna would.
+- On recorded drives the stated 95 % interval holds only 62 to 93 % of the values. It must not be used for safety decisions.
 - Uncertain vehicle data do not protect against wrong sensors.
 - The recorded cars are not Formula Student cars, and friction was not measured. A skidpad test with a sideslip sensor would close this gap.
 - Tyre parameters have to be identified for each car first. The files `configs/revs_*.json` show the values for the recorded ones.

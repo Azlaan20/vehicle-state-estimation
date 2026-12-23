@@ -70,6 +70,26 @@ def fig_second_version(res: dict, out: Path) -> None:
     save(fig, out, "second_version")
 
 
+def fig_six_drives(res: dict, out: Path) -> None:
+    """Error of each new race car drive, without and with GNSS."""
+    rows = (
+        ("zero", "always zero", GREY, "D"),
+        ("ekf", "without GNSS", ORANGE, "s"),
+        ("ekf_gnss", "with GNSS", BLUE, "o"),
+    )
+    names = list(res["variants"]["ekf"]["beta_rmse_deg_per_outing"])
+    fig, ax = plt.subplots(figsize=(7.4, 3.5))
+    for key, label, color, mark in rows:
+        v = res["variants"][key]["beta_rmse_deg_per_outing"]
+        ax.plot([v[n] for n in names], range(len(names)), mark, color=color, ms=7, label=label)
+    ax.axvline(0.3, color="0.3", ls="--", lw=1)
+    ax.text(0.29, len(names) - 0.45, "limit 0.30°", fontsize=8, color="0.3", ha="right")
+    ax.set_yticks(range(len(names)), [f"{n[6:8]} Aug, drive {n[9:11]}" for n in names])
+    ax.set(xlabel="sideslip RMSE [deg]", xlim=(0, 1.5), ylim=(len(names) - 0.2, -0.6))
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncols=3)
+    save(fig, out, "six_drives")
+
+
 def fig_regimes(res: dict, out: Path) -> None:
     names = [n for n in SHORT if n in res]
     y = np.arange(len(names))[::-1]
@@ -211,6 +231,7 @@ def main() -> None:
     sim, conf = read("results/twotrack_heldout.json")["regimes"], read("configs/twotrack_benchmark.json")
     fig_regimes(sim, a.out)
     fig_second_version(read("results/twotrack_v2_heldout.json")["regimes"], a.out)
+    fig_six_drives(read("results/monterey_v3_heldout.json"), a.out)
     fig_nees(sim, conf, a.out)
     fig_outage(conf, a.out)
     fig_recorded_summary(read("results/revs_development.json"), read("results/revs_heldout.json"), a.out)

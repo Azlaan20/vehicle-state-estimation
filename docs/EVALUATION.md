@@ -168,6 +168,33 @@ Friction estimate, yaw inertia, tyre forces, wheel loads, large sideslip, wet ro
 - An outage of GNSS is only just inside the limit.
 - On Laguna Seca one error in four still lies outside an interval that should hold 95 %.
 
-## 9. Review
+## 9. Third protocol: six new drives, new seeds
+
+[Protocol](PROTOCOL_V3.md), frozen before the files were read, scored once: [`criteria_v3.json`](../results/criteria_v3.json). **13 of 15 criteria met. B1 and B3 are missed.**
+
+**Simulation, seeds 5000 to 5029:** all 11 criteria met. Nominal 0.21°, coverage 0.97. With wrong vehicle data 0.25° and coverage 0.93, the first version had 0.41° and 0.69.
+
+**Corvette at Laguna Seca, six drives of 10 to 17 August 2013, 422,000 scored samples (70 minutes):**
+
+| | Without GNSS | With GNSS | With GNSS, setting of version 2 | Limit |
+|---|---|---|---|---|
+| RMSE | **0.58°** (0.46° to 0.72° per drive) | **0.39°** (0.33° to 0.47°) | 0.42° | 0.30° |
+| Coverage of the 95 % interval | **0.62** | **0.74** | 0.62 | 0.75 |
+| RMSE with the reference offset of each drive removed | 0.55° | 0.34° | 0.37° | none |
+| below 3 m/s² / above 7 m/s² | 0.32° / 0.95° | | | |
+| always zero | 1.16° | | | |
+
+<p align="center"><img src="figures/benchmarks/six_drives.png" width="700"></p>
+
+- **B1 was expected to be missed without GNSS.** The [protocol](PROTOCOL_V3.md#what-was-learned-about-the-miss-on-drives-that-had-been-seen) gives the reason: even a direct fit of sideslip to the sensor signals reaches only 0.46° to 0.57° on unseen drives. A tuning that meets 0.30° on these files would be fitted to them.
+- **B3 was met in the second test and is missed now.** Two drives gave 0.76, six give 0.62. The intervals describe errors of mass, centre of gravity and tyre stiffness. They do not describe a tyre curve of the wrong shape near the limit, and the bias of 0.25° shows such an error.
+- **B2 is met:** better than always zero and than integration in all six drives.
+- **The only change helped:** less weight for the lateral acceleration with GNSS lowers the error in all six drives, 0.42° to 0.39°, and lifts the coverage from 0.62 to 0.74.
+- **Friction:** estimated from 3 m/s² upwards the error is 1.64°, held near the limit only 0.69°, fixed 0.58°. On this car friction must not be estimated.
+- **EKF, UKF and the first version** differ by less than 0.01°.
+
+**What follows.** The method works in simulation and is better than simple alternatives on a real car. The accuracy that was set as a goal is not reached with these sensors, and the stated uncertainty is too small on real data. Both stay open.
+
+## 10. Review
 
 No independent person has reviewed the protocol, the code or the interpretation yet.
