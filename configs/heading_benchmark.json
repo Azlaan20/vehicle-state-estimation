@@ -1,0 +1,77 @@
+{
+ "note": "Settings of the filter are the defaults of vse.heading.HeadingTuning. Drives in 'heldout' were scored before with other filters, and were not used to choose anything here.",
+ "groups": {
+  "monterey": {
+   "settings": "revs_monterey_v3.json",
+   "folder": "monterey",
+   "development": [
+    "20130811_01_01_01_grandsport",
+    "20130815_01_01_02_grandsport"
+   ],
+   "heldout": [
+    "20130810_01_01_01_grandsport",
+    "20130810_02_01_01_grandsport",
+    "20130811_02_01_01_grandsport",
+    "20130816_01_01_02_grandsport",
+    "20130817_01_01_02_grandsport",
+    "20130817_02_01_02_grandsport"
+   ]
+  },
+  "palm_beach": {
+   "settings": "revs_benchmark.json",
+   "folder": "revs",
+   "development": [
+    "20130222_01_01_03_grandsport",
+    "20130222_01_02_03_grandsport",
+    "20130222_02_01_03_grandsport",
+    "20130223_01_01_03_grandsport",
+    "20130223_01_02_03_grandsport"
+   ],
+   "heldout": []
+  },
+  "ferrari": {
+   "settings": "revs_ferrari.json",
+   "folder": "targa2014",
+   "development": [
+    "20140221_01_01_03_250lm",
+    "20140221_01_02_03_250lm",
+    "20140221_02_01_03_250lm",
+    "20140221_03_01_03_250lm",
+    "20140221_03_02_03_250lm",
+    "20140221_03_03_03_250lm",
+    "20140221_04_01_03_250lm"
+   ],
+   "heldout": [
+    "20140222_01_01_03_250lm",
+    "20140222_02_01_03_250lm"
+   ]
+  }
+ },
+ "variants": {
+  "heading": {},
+  "restart_each_segment": {
+   "restart": true
+  },
+  "same_noise_everywhere": {
+   "tuning": {
+    "r_model": 0.02,
+    "r_model_ay": 0.0,
+    "r_model_yaw": 0.0
+   }
+  },
+  "no_gyro_scale": {
+   "tuning": {
+    "init_scale": 1e-09,
+    "q_scale": 0.0
+   }
+  },
+  "published_tyre_slope": {
+   "tuning": {
+    "rear_stiffness": 1.0
+   }
+  },
+  "receiver_noise_0.05": {
+   "gnss_noise": 0.05
+  }
+ }
+}

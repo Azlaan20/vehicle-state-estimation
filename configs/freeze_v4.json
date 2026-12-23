@@ -1,0 +1,20 @@
+{
+ "configs/heading_benchmark.json": "dd97f6e5d1c92cbac2a86297134366d4e395bc2c32f3913d55b181312cb71853",
+ "configs/revs_2014_manifest.json": "c36e9a7d6888e3050b983163f4121de83135160f4662a73a95d3bf67c51dfbae",
+ "configs/revs_benchmark.json": "3f7571ab842974efbddb0a90dfe887447df05bb6609b8adaf493055628f92563",
+ "configs/revs_ferrari.json": "d8a8325d6bf030027777cc8e9aff381d1ff93b3130d80989b08ae9613671b2b3",
+ "configs/revs_manifest.json": "d09cc77da7736c06b50522c1d02a98f0fb78c038af1e512d4fada4ce2cc0e0dc",
+ "configs/revs_monterey.json": "2fec450500778657fedb0911b6163c262c61bd0dc09c51ee42ccc2e1c64c3f0f",
+ "configs/revs_monterey_2_manifest.json": "ac546a7f59c09f63f577afcd8629bf6b28fd31e2572cf49c94a689f539d87c47",
+ "configs/revs_monterey_manifest.json": "725ef31a6dc263ac71dffad7eb61b66bbaf572c2c91f56ed7d2d2a6f9bcadcbc",
+ "configs/revs_monterey_v3.json": "745d7cb0bc0b33feae9fc71301bd2475db43b0db8beba6c26648c5b7ff10579d",
+ "docs/PROTOCOL_V4.md": "dc42dbf55888bb564eb3acb0f05ee092f92c6494686037e1be5ee2f3bbe474fe",
+ "requirements-lock.txt": "c15981549dd42fbbe132135a7c4c3861ee44a52ab88f19a59cd07aa8688a29ed",
+ "scripts/evaluate_heading.py": "43c6cf562b55f7dc3c64f562d7dae486d160f0c8ec677d5cb026e5d58631a9fd",
+ "scripts/run_heading_benchmark.py": "13969210c549546bc8b61084bf4b2716559eb6ed182b2cac9318946ff7f31b7a",
+ "src/vse/datasets/__init__.py": "2bb98f69d91144c502e6ae792b346d423073f790a45979050a4f084403e6ae27",
+ "src/vse/datasets/revs.py": "fef74b3ea7b5705d178fc4b695e0c8e2df17c6597b70b811aaf6c05dc9f27332",
+ "src/vse/heading.py": "236e9c35020784c6e04f1745338fd9b9163649fbe7f89a58f02c34a73d4785e0",
+ "src/vse/model.py": "7a2b3beeade6cd51c22a7d4afb00b77191ca4c4ca1b703356e2244853f608a8d",
+ "src/vse/replay.py": "f5bda520ff4a7956c4362752135e69b0dd3725665b380e20793b716ebcfdd994"
+}
