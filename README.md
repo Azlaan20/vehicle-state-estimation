@@ -18,15 +18,11 @@ first simulation, and they show where the method stops working.
 
 **New in 0.5:** a second estimator for cars with GNSS. It lowers the error in 7 of 8 recorded drives, but the limit on the race car is [missed again](docs/EVALUATION.md#fourth-test-heading-calibrated-on-straights).
 
-## At a glance
+## What came out
 
-| | |
-|---|---|
-| **Goal** | Estimate how much a car slides and how slippery the road is, using only standard car sensors |
-| **My role** | Solo project, developed with AI-assisted programming tools |
-| **Result** | All limits met in simulation. On six drives of a real race car the sideslip error was 0.58° without GNSS and 0.39° with it, the target of 0.30° was missed. The newer estimator reached 0.27° on a second car, but 0.50° on the first |
-| **What I learned** | The unscented Kalman filter, and how it compares with the extended one on the same data |
-| **Technology stack** | Python, NumPy, SciPy, GitHub Actions |
+All limits were met in simulation. Real drives were harder: on six drives of a race car the sideslip error was 0.58° without GNSS and 0.39° with it, so the target of 0.30° was missed. The newer estimator reached 0.27° on a second car, but 0.50° on the first.
+
+I worked on this alone, with AI-assisted programming tools, in Python with NumPy and SciPy. I learned the unscented Kalman filter this way, and how it compares with the extended one on the same data.
 
 ## Third test: six new drives
 
