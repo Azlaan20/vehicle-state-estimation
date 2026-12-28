@@ -22,7 +22,7 @@ first simulation, and they show where the method stops working.
 
 All limits were met in simulation. Real drives were harder: on six drives of a race car the sideslip error was 0.58° without GNSS and 0.39° with it, so the target of 0.30° was missed. The newer estimator reached 0.27° on a second car, but 0.50° on the first.
 
-I worked on this alone, with AI-assisted programming tools, in Python with NumPy and SciPy. I learned the unscented Kalman filter this way, and how it compares with the extended one on the same data.
+The code is Python with NumPy and SciPy. I learned the unscented Kalman filter this way, and how it compares with the extended one on the same data.
 
 ## Third test: six new drives
 
